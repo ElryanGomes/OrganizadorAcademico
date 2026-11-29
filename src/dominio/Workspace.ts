@@ -54,23 +54,27 @@ export class Workspace {
     }
 
     listarPendentes(): ItemAcademico[] {
-        throw new Error("Não implementado: listarPendentes");
+        return this._itens.filter(item => item.estaPendente());
     }
 
     listarConcluidos(): ItemAcademico[] {
-        throw new Error("Não implementado: listarConcluidos");
+        return this._itens.filter(item => item.estaConcluido());
     }
 
     listarAtrasados(hoje: Date = new Date()): ItemAcademico[] {
-        throw new Error("Não implementado: listarAtrasados");
+        return this._itens.filter(item => item.estaAtrasado(hoje));
     }
 
     calcularTotalAtividades(): number {
-        throw new Error("Não implementado: calcularTotalAtividades");
+        return this._itens.filter(item => item.obterDataLimite() !== undefined).length;
     }
 
     calcularTaxaConclusao(): number {
-        throw new Error("Não implementado: calcularTaxaConclusao");
+        const total = this.calcularTotalAtividades();
+        if (total === 0) {
+            return 0;
+        }
+        return (this.listarConcluidos().length / total) * 100;
     }
 
     buscarPorTexto(texto: string): ItemAcademico[] {
