@@ -100,7 +100,7 @@ export class Workspace {
     }
 
     filtrarLembretesFixados(): ItemAcademico[] {
-        throw new Error("Não implementado: filtrarLembretesFixados");
+        return this._itens.filter(item => item.estaFixado());
     }
 
     ordenarPorPrazo(): ItemAcademico[] {
