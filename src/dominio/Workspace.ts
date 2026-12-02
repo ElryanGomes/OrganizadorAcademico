@@ -9,6 +9,8 @@ export class Workspace {
     private readonly _itens: ItemAcademico[];
 
     constructor(codigo: string, nome: string, professor: string, salaOuLink?: string, horario?: string) {
+        this.validarTextoObrigatorio(codigo, "código");
+        this.validarTextoObrigatorio(nome, "nome");
         this._codigo = codigo;
         this._nome = nome;
         this._professor = professor;
@@ -34,7 +36,9 @@ export class Workspace {
     }
 
     private validarTextoObrigatorio(valor: string, campo: string): void {
-        throw new Error("Não implementado: validarTextoObrigatorio");
+        if (valor.trim().length === 0) {
+            throw new Error(`O campo ${campo} é obrigatório.`);
+        }
     }
 
     adicionarItem(item: ItemAcademico): void {
