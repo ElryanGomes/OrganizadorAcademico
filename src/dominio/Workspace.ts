@@ -38,19 +38,37 @@ export class Workspace {
     }
 
     adicionarItem(item: ItemAcademico): void {
-        throw new Error("Não implementado: adicionarItem");
+        if (item.workspaceId != this._codigo) {
+            throw new Error("O item não pertence a este Workspace.");
+        }
+
+        if (this.buscarItemPorId(item.id)) {
+            throw new Error("Já existe um item com esse ID neste Workspace.")
+        }
+
+        this._itens.push(item);
+
     }
 
     buscarItemPorId(id: string): ItemAcademico | undefined {
-        throw new Error("Não implementado: buscarItemPorId");
+        return this._itens.find(item => item.id == id);
     }
 
     removerItem(id: string): void {
-        throw new Error("Não implementado: removerItem");
+        const indice = this._itens.findIndex(item => item.id == id);
+
+        if (indice == -1) {
+            throw new Error("Item não encontrado neste Workspace.");
+        }
+
+        this._itens.splice(indice, 1);
     }
 
     listarItens(): ItemAcademico[] {
-        throw new Error("Não implementado: listarItens");
+        return [...this._itens];   //retornar uma cópia e evita as alterações diretas no array interno. 
+
+        //return this._itens;  //retorna o próprio array interno
+
     }
 
     listarPendentes(): ItemAcademico[] {
