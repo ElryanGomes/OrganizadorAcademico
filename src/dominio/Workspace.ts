@@ -100,7 +100,16 @@ export class Workspace {
     }
 
     buscarPorTexto(texto: string): ItemAcademico[] {
-        throw new Error("Não implementado: buscarPorTexto");
+        const palavraBuscada = texto.trim().toLowerCase();
+
+        if (palavraBuscada.length === 0) {
+            return this.listarItens();
+        }
+
+        return this._itens.filter(item =>
+            item.titulo.toLowerCase().includes(palavraBuscada) ||
+            item.descricao.toLowerCase().includes(palavraBuscada)
+        );
     }
 
     filtrarLembretesFixados(): ItemAcademico[] {
