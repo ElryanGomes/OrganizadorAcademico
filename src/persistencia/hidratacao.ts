@@ -4,6 +4,7 @@ import { Lembrete } from "../dominio/Lembrete.js";
 import { ItemAcademico } from "../dominio/ItemAcademico.js";
 import { Workspace } from "../dominio/Workspace.js";
 import type { AtividadePraticaDTO, TrabalhoEmGrupoDTO, LembreteDTO, ItemAcademicoDTO, WorkspaceDTO } from "./dtos.js";
+import { validarDados } from "./validar-dados.js";
 
 export function converterData(data: string): Date {
     const dataConvertida = new Date(`${data}T00:00`);
@@ -103,4 +104,15 @@ export function hidratarWorkspace(dto: WorkspaceDTO): Workspace {
     }
 
     return workspace;
+}
+
+export function carregarDadosIniciais(): Workspace[] {
+    const dados = validarDados();
+    const workspaces: Workspace[] = [];
+
+    for (const workspaceDTO of dados.workspaces) {
+        workspaces.push(hidratarWorkspace(workspaceDTO));
+    }
+
+    return workspaces;
 }
