@@ -33,3 +33,15 @@ lembrete.alternarFixacao();
 
 console.log(`\nRevisar polimorfismo está concluída? ${estudo.estaConcluido()}`);
 console.log(`Prova na sexta está fixada? ${lembrete.estaFixado()}`);
+
+mostrar("PENDENTES", poo.listarPendentes());
+mostrar("CONCLUÍDOS", poo.listarConcluidos());
+mostrar("ATRASADOS", poo.listarAtrasados());
+mostrar("LEMBRETES FIXADOS", poo.filtrarLembretesFixados());
+mostrar("BUSCA POR 'herança'", poo.buscarPorTexto("herança"));
+
+mostrar("POR PRAZO", poo.ordenarPorPrazo());
+mostrar("POR DATA DE CRIAÇÃO", poo.ordenarPorDataCriacao());
+mostrar("POR ORIGEM", poo.ordenarPorOrigem());
+
+console.log(`\nTAXA DE CONCLUSÃO: ${poo.calcularTaxaConclusao()}%`);
