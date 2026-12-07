@@ -1,4 +1,3 @@
-
 {
     "nome": "Elryan",
     "workspaces": [
@@ -6,25 +5,308 @@
             "codigo": "POO",
             "nome": "Programação Orientada a Objetos",
             "professor": "Iallen Gábio",
-            "itens": []
+            "itens": [
+                {
+                    "tipo": "ATIVIDADE_PRATICA",
+                    "id": "poo-1",
+                    "titulo": "Lista de Herança e Polimorfismo",
+                    "descricao": "Exercícios 1 a 6 da lista da semana 10",
+                    "dataCriacao": "2026-11-25",
+                    "workspaceId": "POO",
+                    "dataLimite": "2026-12-07",
+                    "concluida": false,
+                    "origem": "PROFESSOR",
+                    "checklist": [
+                        {
+                            "descricao": "Exercícios 1 a 3",
+                            "feita": true
+                        },
+                        {
+                            "descricao": "Exercícios 4 a 6",
+                            "feita": false
+                        }
+                    ]
+                },
+                {
+                    "tipo": "TRABALHO_EM_GRUPO",
+                    "id": "poo-2",
+                    "titulo": "Trabalho final: Organizador Acadêmico",
+                    "descricao": "Sistema em TypeScript com Domínio, Persistência e Visão",
+                    "dataCriacao": "2026-11-10",
+                    "workspaceId": "POO",
+                    "dataLimite": "2026-12-15",
+                    "concluida": false,
+                    "colegasDeEquipe": [
+                        "Ana",
+                        "Bruno",
+                        "Carla"
+                    ],
+                    "papelDoAluno": "Domínio",
+                    "etapas": [
+                        {
+                            "titulo": "Diagrama UML",
+                            "responsavel": "Ana",
+                            "entregue": true
+                        },
+                        {
+                            "titulo": "Classes do Domínio",
+                            "responsavel": "Elryan",
+                            "entregue": true
+                        },
+                        {
+                            "titulo": "Tela e localStorage",
+                            "responsavel": "Bruno",
+                            "entregue": false
+                        }
+                    ]
+                },
+                {
+                    "tipo": "ATIVIDADE_PRATICA",
+                    "id": "poo-3",
+                    "titulo": "Revisar encapsulamento",
+                    "descricao": "Reler o material sobre modificadores de acesso",
+                    "dataCriacao": "2026-11-20",
+                    "workspaceId": "POO",
+                    "dataLimite": "2026-11-30",
+                    "concluida": false,
+                    "origem": "AUTOESTUDO",
+                    "checklist": [
+                        {
+                            "descricao": "Ler slides",
+                            "feita": true
+                        },
+                        {
+                            "descricao": "Fazer resumo",
+                            "feita": false
+                        }
+                    ]
+                },
+                {
+                    "tipo": "LEMBRETE",
+                    "id": "poo-4",
+                    "titulo": "Arguição do trabalho final",
+                    "descricao": "Cada integrante precisa saber explicar o Domínio",
+                    "dataCriacao": "2026-12-01",
+                    "workspaceId": "POO",
+                    "dataAviso": "2026-12-15",
+                    "fixado": true,
+                    "etiqueta": "Aviso de Aula",
+                    "arquivado": false
+                }
+            ]
         },
         {
             "codigo": "BD",
             "nome": "Banco de Dados",
             "professor": "Wanderson de Vasconcelos",
-            "itens": []
+            "itens": [
+                {
+                    "tipo": "ATIVIDADE_PRATICA",
+                    "id": "bd-1",
+                    "titulo": "Modelo entidade-relacionamento",
+                    "descricao": "Modelar o banco de uma biblioteca",
+                    "dataCriacao": "2026-11-15",
+                    "workspaceId": "BD",
+                    "dataLimite": "2026-11-29",
+                    "concluida": true,
+                    "dataConclusao": "2026-11-28",
+                    "origem": "PROFESSOR",
+                    "checklist": [
+                        {
+                            "descricao": "Entidades",
+                            "feita": true
+                        },
+                        {
+                            "descricao": "Relacionamentos",
+                            "feita": true
+                        }
+                    ]
+                },
+                {
+                    "tipo": "ATIVIDADE_PRATICA",
+                    "id": "bd-2",
+                    "titulo": "Lista de consultas SQL",
+                    "descricao": "Consultas com JOIN e GROUP BY",
+                    "dataCriacao": "2026-11-30",
+                    "workspaceId": "BD",
+                    "dataLimite": "2026-12-10",
+                    "concluida": false,
+                    "origem": "PROFESSOR",
+                    "checklist": [
+                        {
+                            "descricao": "Consultas com JOIN",
+                            "feita": false
+                        },
+                        {
+                            "descricao": "Consultas com GROUP BY",
+                            "feita": false
+                        }
+                    ]
+                },
+                {
+                    "tipo": "ATIVIDADE_PRATICA",
+                    "id": "bd-3",
+                    "titulo": "Praticar normalização",
+                    "descricao": "Exercícios de 1FN, 2FN e 3FN",
+                    "dataCriacao": "2026-12-01",
+                    "workspaceId": "BD",
+                    "dataLimite": "2026-12-05",
+                    "concluida": false,
+                    "origem": "AUTOESTUDO",
+                    "checklist": []
+                },
+                {
+                    "tipo": "LEMBRETE",
+                    "id": "bd-4",
+                    "titulo": "Levar notebook",
+                    "descricao": "Aula prática no laboratório",
+                    "dataCriacao": "2026-12-02",
+                    "workspaceId": "BD",
+                    "dataAviso": "2026-12-04",
+                    "fixado": false,
+                    "etiqueta": "Material Necessário",
+                    "arquivado": false
+                }
+            ]
         },
         {
             "codigo": "ES",
             "nome": "Engenharia de Software",
             "professor": "Mayllon Veras",
-            "itens": []
+            "itens": [
+                {
+                    "tipo": "TRABALHO_EM_GRUPO",
+                    "id": "es-1",
+                    "titulo": "Documento de requisitos",
+                    "descricao": "Requisitos funcionais e não funcionais do sistema da clínica",
+                    "dataCriacao": "2026-11-05",
+                    "workspaceId": "ES",
+                    "dataLimite": "2026-11-26",
+                    "concluida": true,
+                    "dataConclusao": "2026-11-25",
+                    "colegasDeEquipe": [
+                        "Diego",
+                        "Fernanda"
+                    ],
+                    "papelDoAluno": "Redator",
+                    "etapas": [
+                        {
+                            "titulo": "Levantamento",
+                            "responsavel": "Diego",
+                            "entregue": true
+                        },
+                        {
+                            "titulo": "Redação",
+                            "responsavel": "Elryan",
+                            "entregue": true
+                        },
+                        {
+                            "titulo": "Revisão",
+                            "responsavel": "Fernanda",
+                            "entregue": true
+                        }
+                    ]
+                },
+                {
+                    "tipo": "ATIVIDADE_PRATICA",
+                    "id": "es-2",
+                    "titulo": "Diagrama de casos de uso",
+                    "descricao": "Casos de uso do sistema da clínica",
+                    "dataCriacao": "2026-11-27",
+                    "workspaceId": "ES",
+                    "dataLimite": "2026-12-02",
+                    "concluida": false,
+                    "origem": "PROFESSOR",
+                    "checklist": [
+                        {
+                            "descricao": "Atores",
+                            "feita": true
+                        },
+                        {
+                            "descricao": "Casos de uso",
+                            "feita": false
+                        }
+                    ]
+                },
+                {
+                    "tipo": "LEMBRETE",
+                    "id": "es-3",
+                    "titulo": "Prova da Unidade 3",
+                    "descricao": "Conteúdo: testes de software e metodologias ágeis",
+                    "dataCriacao": "2026-11-28",
+                    "workspaceId": "ES",
+                    "dataAviso": "2026-12-11",
+                    "fixado": true,
+                    "etiqueta": "Prova",
+                    "arquivado": false
+                }
+            ]
         },
         {
             "codigo": "SO",
             "nome": "Sistemas Operacionais",
             "professor": "Maykol Sampaio",
-            "itens": []
+            "itens": [
+                {
+                    "tipo": "ATIVIDADE_PRATICA",
+                    "id": "so-1",
+                    "titulo": "Simulador de escalonamento",
+                    "descricao": "Implementar FIFO e Round Robin",
+                    "dataCriacao": "2026-11-26",
+                    "workspaceId": "SO",
+                    "dataLimite": "2026-12-12",
+                    "concluida": false,
+                    "origem": "PROFESSOR",
+                    "checklist": [
+                        {
+                            "descricao": "FIFO",
+                            "feita": true
+                        },
+                        {
+                            "descricao": "Round Robin",
+                            "feita": false
+                        },
+                        {
+                            "descricao": "Relatório",
+                            "feita": false
+                        }
+                    ]
+                },
+                {
+                    "tipo": "ATIVIDADE_PRATICA",
+                    "id": "so-2",
+                    "titulo": "Resumo de gerência de memória",
+                    "descricao": "Paginação e segmentação",
+                    "dataCriacao": "2026-11-18",
+                    "workspaceId": "SO",
+                    "dataLimite": "2026-11-24",
+                    "concluida": true,
+                    "dataConclusao": "2026-11-23",
+                    "origem": "AUTOESTUDO",
+                    "checklist": [
+                        {
+                            "descricao": "Paginação",
+                            "feita": true
+                        },
+                        {
+                            "descricao": "Segmentação",
+                            "feita": true
+                        }
+                    ]
+                },
+                {
+                    "tipo": "LEMBRETE",
+                    "id": "so-3",
+                    "titulo": "Aula trocada de sala",
+                    "descricao": "A aula de sexta será no laboratório 3",
+                    "dataCriacao": "2026-12-02",
+                    "workspaceId": "SO",
+                    "dataAviso": "2026-12-05",
+                    "fixado": false,
+                    "etiqueta": "Aviso de Aula",
+                    "arquivado": false
+                }
+            ]
         }
     ]
 }
