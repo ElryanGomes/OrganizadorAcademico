@@ -60,15 +60,15 @@ export class TrabalhoEmGrupo extends AtividadePratica {
         super.marcarComoConcluida();
     }
     obterCategoria(): string {
-    return "Trabalho em Grupo";
-}
+        return "Trabalho em Grupo";
+    }
 
     obterExibicaoFormatada(): string {
         const prazo = this.obterDataLimite().toLocaleDateString("pt-BR");
         const progresso = this.calcularProgresso();
-        
+
         return `${this.titulo} - Prazo: ${prazo} - Progresso: ${progresso}%`;
-}
+    }
 
     adicionarEtapa(etapa: EtapaTrabalho): void {
         this._etapas.push({ titulo: etapa.titulo, responsavel: etapa.responsavel, entregue: etapa.entregue });
@@ -97,7 +97,7 @@ export class TrabalhoEmGrupo extends AtividadePratica {
                 entregues++;
             }
         }
-        return (entregues / this._etapas.length) * 100;
+        return Math.round((entregues / this._etapas.length) * 100);
     }
 
     verificarConclusaoTotal(): boolean {

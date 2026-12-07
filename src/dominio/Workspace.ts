@@ -96,7 +96,7 @@ export class Workspace {
         if (total === 0) {
             return 0;
         }
-        return (this.listarConcluidos().length / total) * 100;
+        return Math.round((this.listarConcluidos().length / total) * 100);
     }
 
     buscarPorTexto(texto: string): ItemAcademico[] {
