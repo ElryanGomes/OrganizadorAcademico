@@ -117,14 +117,42 @@ export class Workspace {
     }
 
     ordenarPorPrazo(): ItemAcademico[] {
-        throw new Error("Não implementado: ordenarPorPrazo");
+        const copia = this.listarItens();
+
+        copia.sort((a, b) => {
+            const prazoA = a.obterDataLimite();
+            const prazoB = b.obterDataLimite();
+
+            if (prazoA && prazoB) {
+                return prazoA.getTime() - prazoB.getTime();
+            }
+            if (prazoA) {
+                return -1;
+            }
+            if (prazoB) {
+                return 1;
+            }
+            return 0;
+        });
+
+        return copia;
     }
 
     ordenarPorDataCriacao(): ItemAcademico[] {
-        throw new Error("Não implementado: ordenarPorDataCriacao");
+        const copia = this.listarItens();
+
+        copia.sort((a, b) => {
+            return a.dataCriacao.getTime() - b.dataCriacao.getTime();
+        });
+
+        return copia;
     }
 
     ordenarPorOrigem(): ItemAcademico[] {
-        throw new Error("Não implementado: ordenarPorOrigem");
+        const demandasDoProfessor = this._itens.filter(item => item.obterOrigem() === "PROFESSOR");
+        const metasDeAutoestudo = this._itens.filter(item => item.obterOrigem() === "AUTOESTUDO");
+        const itensSemOrigem = this._itens.filter(item => item.obterOrigem() === undefined);
+
+        return demandasDoProfessor.concat(metasDeAutoestudo, itensSemOrigem);
     }
 }
