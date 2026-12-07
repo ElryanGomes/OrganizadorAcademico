@@ -1,7 +1,9 @@
 import { AtividadePratica } from "../dominio/AtividadePratica.js";
 import { TrabalhoEmGrupo } from "../dominio/TrabalhoEmGrupo.js";
 import { Lembrete } from "../dominio/Lembrete.js";
-import type { AtividadePraticaDTO, TrabalhoEmGrupoDTO, LembreteDTO } from "./dtos.js";
+import { ItemAcademico } from "../dominio/ItemAcademico.js";
+import { Workspace } from "../dominio/Workspace.js";
+import type { AtividadePraticaDTO, TrabalhoEmGrupoDTO, LembreteDTO, ItemAcademicoDTO, WorkspaceDTO } from "./dtos.js";
 
 export function converterData(data: string): Date {
     const dataConvertida = new Date(`${data}T00:00`);
@@ -80,4 +82,25 @@ export function hidratarLembrete(dto: LembreteDTO): Lembrete {
         dto.fixado,
         dto.arquivado
     );
+}
+
+export function hidratarItem(dto: ItemAcademicoDTO): ItemAcademico {
+    switch (dto.tipo) {
+        case "ATIVIDADE_PRATICA":
+            return hidratarAtividade(dto);
+        case "TRABALHO_EM_GRUPO":
+            return hidratarTrabalho(dto);
+        case "LEMBRETE":
+            return hidratarLembrete(dto);
+    }
+}
+
+export function hidratarWorkspace(dto: WorkspaceDTO): Workspace {
+    const workspace = new Workspace(dto.codigo, dto.nome, dto.professor, dto.salaOuLink, dto.horario);
+
+    for (const itemDTO of dto.itens) {
+        workspace.adicionarItem(hidratarItem(itemDTO));
+    }
+
+    return workspace;
 }
