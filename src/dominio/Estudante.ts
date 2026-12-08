@@ -12,4 +12,19 @@ export class Estudante {
     get nome(): string {
         return this._nome;
     }
+
+    adicionarWorkspace(workspace: Workspace): void {
+        const novoCodigo = workspace.codigo.trim().toLowerCase();
+        const novoNome = workspace.nome.trim().toLowerCase();
+
+        for (const existente of this._workspaces) {
+            if (existente.codigo.trim().toLowerCase() === novoCodigo) {
+                throw new Error("Já existe uma disciplina com esse código.");
+            }
+            if (existente.nome.trim().toLowerCase() === novoNome) {
+                throw new Error("Já existe uma disciplina com esse nome.");
+            }
+        }
+        this._workspaces.push(workspace);
+    }
 }
