@@ -17,4 +17,14 @@ export class Dashboard {
         }
         return fixados;
     }
+
+    obterAtividadesAtrasadas(hoje: Date = new Date()): ItemAcademico[] {
+        const atrasadas: ItemAcademico[] = [];
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            for (const atividade of workspace.listarAtrasados(hoje)) {
+                atrasadas.push(atividade);
+            }
+        }
+        return atrasadas;
+    }
 }
