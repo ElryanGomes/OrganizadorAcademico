@@ -46,6 +46,14 @@ export class AtividadePratica extends ItemAcademico {
         return this._linkEntrega;
     }
 
+    get checklist(): ItemChecklist[] {
+        const copiaChecklist: ItemChecklist[] = [];
+        for (const item of this._checklist) {
+            copiaChecklist.push({ descricao: item.descricao, feita: item.feita });
+        }
+        return copiaChecklist;
+    }
+
     obterCategoria(): string {
         return "Atividade Prática";
     }
