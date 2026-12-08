@@ -91,8 +91,8 @@ export class AtividadePratica extends ItemAcademico {
         this._dataConclusao = new Date();
     }
 
-    verificarSeAtrasada(): boolean {
-        return this.estaAtrasado();
+    verificarSeAtrasada(hoje: Date = new Date()): boolean {
+        return this.estaAtrasado(hoje);
     }
 
     calcularDiasRestantes(): number {
