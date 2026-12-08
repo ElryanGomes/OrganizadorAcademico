@@ -115,4 +115,17 @@ export class AtividadePratica extends ItemAcademico {
         throw new Error("Item não encontrado no checklist.");
     }
 
+    calcularProgressoChecklist(): number {
+        if (this._checklist.length === 0) {
+            return 0;
+        }
+        let feitos = 0;
+        for (const item of this._checklist) {
+            if (item.feita) {
+                feitos++;
+            }
+        }
+        return Math.round((feitos / this._checklist.length) * 100);
+    }
+
 }
