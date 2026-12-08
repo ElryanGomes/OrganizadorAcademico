@@ -60,11 +60,11 @@ export class Lembrete extends ItemAcademico {
         return "Lembrete";
     }
 
-    estaPendente(): boolean {
+    estaPendente(hoje: Date = new Date()): boolean {
         if (this._arquivado || this._dataAviso === undefined) {
             return false;
         }
-        return this._dataAviso > new Date();
+        return this._dataAviso > hoje;
     }
 
     estaFixado(): boolean {
