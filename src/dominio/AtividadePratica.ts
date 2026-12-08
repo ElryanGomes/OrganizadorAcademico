@@ -42,6 +42,10 @@ export class AtividadePratica extends ItemAcademico {
         }
     }
 
+    get linkEntrega(): string | undefined {
+        return this._linkEntrega;
+    }
+
     obterCategoria(): string {
         return "Atividade Prática";
     }
