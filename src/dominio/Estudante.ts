@@ -27,4 +27,15 @@ export class Estudante {
         }
         this._workspaces.push(workspace);
     }
+
+    buscarWorkspacePorCodigo(codigo: string): Workspace | undefined {
+        const codigoBuscado = codigo.trim().toLowerCase();
+
+        for (const workspace of this._workspaces) {
+            if (workspace.codigo.trim().toLowerCase() === codigoBuscado) {
+                return workspace;
+            }
+        }
+        return undefined;
+    }
 }
