@@ -60,7 +60,10 @@ export class AtividadePratica extends ItemAcademico {
     }
 
     estaAtrasado(hoje: Date = new Date()): boolean {
-        return !this._concluida && hoje > this._dataLimite;
+        const fimDoPrazo = new Date(this._dataLimite.getTime());
+        fimDoPrazo.setHours(23, 59, 59, 999);
+
+        return !this._concluida && hoje > fimDoPrazo;
     }
 
     obterDataLimite(): Date {
