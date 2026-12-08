@@ -38,4 +38,15 @@ export class Estudante {
         }
         return undefined;
     }
+
+    removerWorkspace(codigo: string): void {
+        const workspace = this.buscarWorkspacePorCodigo(codigo);
+
+        if (workspace === undefined) {
+            throw new Error("Disciplina não encontrada.");
+        }
+
+        const posicao = this._workspaces.indexOf(workspace);
+        this._workspaces.splice(posicao, 1);
+    }
 }
