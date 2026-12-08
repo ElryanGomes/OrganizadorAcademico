@@ -27,4 +27,8 @@ export class Dashboard {
         }
         return atrasadas;
     }
+
+    contarPendenciasPorDisciplina(): Map<string, number> {
+        throw new Error("Método ainda não implementado.");
+    }
 }
