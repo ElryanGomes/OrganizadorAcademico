@@ -42,6 +42,18 @@ export class AtividadePratica extends ItemAcademico {
         }
     }
 
+    get linkEntrega(): string | undefined {
+        return this._linkEntrega;
+    }
+
+    get checklist(): ItemChecklist[] {
+        const copiaChecklist: ItemChecklist[] = [];
+        for (const item of this._checklist) {
+            copiaChecklist.push({ descricao: item.descricao, feita: item.feita });
+        }
+        return copiaChecklist;
+    }
+
     obterCategoria(): string {
         return "Atividade Prática";
     }
@@ -79,13 +91,13 @@ export class AtividadePratica extends ItemAcademico {
         this._dataConclusao = new Date();
     }
 
-    verificarSeAtrasada(): boolean {
-        return this.estaAtrasado();
+    verificarSeAtrasada(hoje: Date = new Date()): boolean {
+        return this.estaAtrasado(hoje);
     }
 
-    calcularDiasRestantes(): number {
+    calcularDiasRestantes(hoje: Date = new Date()): number {
         const umDia = 1000 * 60 * 60 * 24;
-        const diferenca = this._dataLimite.getTime() - new Date().getTime();
+        const diferenca = this._dataLimite.getTime() - hoje.getTime();
         return Math.ceil(diferenca / umDia);
     }
 
@@ -101,6 +113,19 @@ export class AtividadePratica extends ItemAcademico {
             }
         }
         throw new Error("Item não encontrado no checklist.");
+    }
+
+    calcularProgressoChecklist(): number {
+        if (this._checklist.length === 0) {
+            return 0;
+        }
+        let feitos = 0;
+        for (const item of this._checklist) {
+            if (item.feita) {
+                feitos++;
+            }
+        }
+        return Math.round((feitos / this._checklist.length) * 100);
     }
 
 }
