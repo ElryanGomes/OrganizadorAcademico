@@ -31,4 +31,16 @@ export class Dashboard {
     contarPendenciasPorDisciplina(): Map<string, number> {
         throw new Error("Método ainda não implementado.");
     }
+
+    obterProximosPrazos(hoje: Date = new Date()): ItemAcademico[] {
+        throw new Error("Método ainda não implementado.");
+    }
+
+    contarAtividadesConcluidasNaSemana(hoje: Date = new Date()): number {
+        throw new Error("Método ainda não implementado.");
+    }
+
+    contarAtividadesConcluidasNoMes(hoje: Date = new Date()): number {
+        throw new Error("Método ainda não implementado.");
+    }
 }
