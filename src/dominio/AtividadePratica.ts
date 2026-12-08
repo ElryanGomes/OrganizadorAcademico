@@ -95,9 +95,9 @@ export class AtividadePratica extends ItemAcademico {
         return this.estaAtrasado(hoje);
     }
 
-    calcularDiasRestantes(): number {
+    calcularDiasRestantes(hoje: Date = new Date()): number {
         const umDia = 1000 * 60 * 60 * 24;
-        const diferenca = this._dataLimite.getTime() - new Date().getTime();
+        const diferenca = this._dataLimite.getTime() - hoje.getTime();
         return Math.ceil(diferenca / umDia);
     }
 
