@@ -49,4 +49,12 @@ export class Estudante {
         const posicao = this._workspaces.indexOf(workspace);
         this._workspaces.splice(posicao, 1);
     }
+
+    listarWorkspaces(): Workspace[] {
+        const copiaWorkspaces: Workspace[] = [];
+        for (const workspace of this._workspaces) {
+            copiaWorkspaces.push(workspace);
+        }
+        return copiaWorkspaces;
+    }
 }
