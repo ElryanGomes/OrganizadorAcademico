@@ -58,7 +58,17 @@ export class Dashboard {
     }
 
     obterLembretesFixados(): ItemAcademico[] {
-        throw new Error("Não implementado");
+        const lembretesFixados: ItemAcademico[] = [];
+
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            const lembretesDoWorkspace = workspace.filtrarLembretesFixados();
+
+            for (const lembrete of lembretesDoWorkspace) {
+                lembretesFixados.push(lembrete);
+            }
+        }
+
+        return lembretesFixados;
     }
 
     contarAtividadesConcluidasNaSemana(): number {
