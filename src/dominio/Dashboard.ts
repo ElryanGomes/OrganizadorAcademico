@@ -10,7 +10,35 @@ export class Dashboard {
 
 
     obterProximosPrazos(): ItemAcademico[] {
-        throw new Error("Não implementado");
+        const proximosPrazos: ItemAcademico[] = [];
+
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+
+        const limite = new Date(hoje);
+        limite.setDate(limite.getDate() + 7);
+
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            for (const item of workspace.listarItens()) {
+                const dataLimite = item.obterDataLimite();
+
+                if (dataLimite === undefined || item.estaConcluido()) {
+                    continue;
+                }
+
+                const dataLimiteSemHorario = new Date(
+                    dataLimite.getFullYear(),
+                    dataLimite.getMonth(),
+                    dataLimite.getDate()
+                );
+
+                if (dataLimiteSemHorario >= hoje && dataLimiteSemHorario <= limite) {
+                    proximosPrazos.push(item);
+                }
+            }
+        }
+
+        return proximosPrazos;
     }
 
     obterAtividadesAtrasadas(): ItemAcademico[] {
