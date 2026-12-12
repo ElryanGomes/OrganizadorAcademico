@@ -46,6 +46,14 @@ export class AtividadePratica extends ItemAcademico {
         return this._linkEntrega;
     }
 
+    get dataConclucao(): Date | undefined {
+        if (this.dataConclucao === undefined) {
+            return undefined;
+        }
+
+        return new Date(this.dataConclucao.getTime());
+    }
+
     get checklist(): ItemChecklist[] {
         const copiaChecklist: ItemChecklist[] = [];
         for (const item of this._checklist) {
