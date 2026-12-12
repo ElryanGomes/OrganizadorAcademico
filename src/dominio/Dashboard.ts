@@ -42,7 +42,19 @@ export class Dashboard {
     }
 
     obterAtividadesAtrasadas(): ItemAcademico[] {
-        throw new Error("Não implementado");
+        const atividadesAtrasadas: ItemAcademico[] = [];
+
+    const hoje = new Date();
+
+    for (const workspace of this._estudante.listarWorkspaces()) {
+        const itensAtrasados = workspace.listarAtrasados(hoje);
+
+        for (const item of itensAtrasados) {
+            atividadesAtrasadas.push(item);
+        }
+    }
+
+    return atividadesAtrasadas;
     }
 
     obterLembretesFixados(): ItemAcademico[] {
@@ -62,7 +74,3 @@ export class Dashboard {
     }
 
 }
-
-
-
-
