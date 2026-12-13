@@ -161,7 +161,7 @@ export class Dashboard {
         const pendenciasPorDisciplina = new Map<string, number>();
 
         for (const workspace of this._estudante.listarWorkspaces()) {
-            const quantidadePendencias = workspace.listarPendentes().length;
+            const quantidadePendencias = workspace.listarAtividadesPendentes().length;
 
             pendenciasPorDisciplina.set(workspace.nome, quantidadePendencias);
         }

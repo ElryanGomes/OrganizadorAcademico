@@ -79,6 +79,10 @@ export class Workspace {
         return this._itens.filter(item => item.estaPendente());
     }
 
+    listarAtividadesPendentes(): ItemAcademico[] {
+        return this.listarPendentes().filter(item => item.obterDataLimite() !== undefined);
+    }
+
     listarConcluidos(): ItemAcademico[] {
         return this._itens.filter(item => item.estaConcluido());
     }
