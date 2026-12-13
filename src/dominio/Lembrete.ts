@@ -1,4 +1,5 @@
 import { ItemAcademico } from "./ItemAcademico.js";
+import type { ConversorDeItem } from "./ConversorDeItem.js";
 
 export class Lembrete extends ItemAcademico {
     private _dataAviso: Date | undefined;
@@ -62,6 +63,10 @@ export class Lembrete extends ItemAcademico {
 
     desarquivar(): void {
         this._arquivado = false;
+    }
+
+    converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado {
+        return conversor.lembrete(this);
     }
 
     obterCategoria(): string {

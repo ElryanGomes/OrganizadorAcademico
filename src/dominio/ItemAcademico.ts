@@ -1,3 +1,5 @@
+import type { ConversorDeItem } from "./ConversorDeItem.js";
+
 export interface Tarefa {
     descricao: string;
     feita: boolean;
@@ -51,6 +53,7 @@ export abstract class ItemAcademico {
     abstract obterCategoria(): string;
     abstract estaPendente(): boolean;
     abstract obterExibicaoFormatada(): string;
+    abstract converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado;
 
     obterResumo(): string {
         return `${this.obterCategoria()}: ${this._titulo}`;

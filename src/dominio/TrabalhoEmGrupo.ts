@@ -1,4 +1,5 @@
 import { AtividadePratica } from "./AtividadePratica.js";
+import type { ConversorDeItem } from "./ConversorDeItem.js";
 import type { Tarefa } from "./ItemAcademico.js";
 
 export interface EtapaTrabalho {
@@ -60,6 +61,10 @@ export class TrabalhoEmGrupo extends AtividadePratica {
 
         super.marcarComoConcluida();
     }
+    converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado {
+        return conversor.trabalho(this);
+    }
+
     obterCategoria(): string {
         return "Trabalho em Grupo";
     }

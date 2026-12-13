@@ -1,4 +1,5 @@
 import { ItemAcademico } from "./ItemAcademico.js";
+import type { ConversorDeItem } from "./ConversorDeItem.js";
 import type { Tarefa } from "./ItemAcademico.js";
 export interface ItemChecklist {
     descricao: string;
@@ -61,6 +62,10 @@ export class AtividadePratica extends ItemAcademico {
             copiaChecklist.push({ descricao: item.descricao, feita: item.feita });
         }
         return copiaChecklist;
+    }
+
+    converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado {
+        return conversor.atividade(this);
     }
 
     obterCategoria(): string {
