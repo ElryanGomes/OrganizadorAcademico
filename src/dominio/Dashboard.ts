@@ -156,7 +156,15 @@ export class Dashboard {
     }
 
     contarPendenciasPorDisciplina(): Map<string, number> {
-        throw new Error("Não implementado");
+        const pendenciasPorDisciplina = new Map<string, number>();
+
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            const quantidadePendencias = workspace.listarPendentes().length;
+
+            pendenciasPorDisciplina.set(workspace.nome, quantidadePendencias);
+        }
+
+        return pendenciasPorDisciplina;
     }
 
 }
