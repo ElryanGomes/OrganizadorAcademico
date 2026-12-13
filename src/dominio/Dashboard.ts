@@ -38,6 +38,13 @@ export class Dashboard {
             }
         }
 
+        proximosPrazos.sort((primeiro, segundo) => {
+            const prazoPrimeiro = primeiro.obterDataLimite()?.getTime() ?? 0;
+            const prazoSegundo = segundo.obterDataLimite()?.getTime() ?? 0;
+
+            return prazoPrimeiro - prazoSegundo;
+        });
+
         return proximosPrazos;
     }
 
