@@ -1,6 +1,5 @@
 import { Estudante } from "./Estudante.js";
 import { ItemAcademico } from "./ItemAcademico.js";
-import { AtividadePratica } from "./AtividadePratica.js";
 
 export class Dashboard {
     private readonly _estudante: Estudante;
@@ -96,16 +95,14 @@ export class Dashboard {
                     continue;
                 }
 
-                if (item instanceof AtividadePratica) {
-                    const dataConclusao = item.dataConclusao;
+                const dataConclusao = item.obterDataConclusao();
 
-                    if (
-                        dataConclusao !== undefined &&
-                        dataConclusao >= inicioSemana &&
-                        dataConclusao <= fimSemana
-                    ) {
-                        totalConcluidas++;
-                    }
+                if (
+                    dataConclusao !== undefined &&
+                    dataConclusao >= inicioSemana &&
+                    dataConclusao <= fimSemana
+                ) {
+                    totalConcluidas++;
                 }
             }
         }
@@ -138,16 +135,14 @@ export class Dashboard {
                     continue;
                 }
 
-                if (item instanceof AtividadePratica) {
-                    const dataConclusao = item.dataConclusao;
+                const dataConclusao = item.obterDataConclusao();
 
-                    if (
-                        dataConclusao !== undefined &&
-                        dataConclusao >= inicioMes &&
-                        dataConclusao <= fimMes
-                    ) {
-                        totalConcluidas++;
-                    }
+                if (
+                    dataConclusao !== undefined &&
+                    dataConclusao >= inicioMes &&
+                    dataConclusao <= fimMes
+                ) {
+                    totalConcluidas++;
                 }
             }
         }

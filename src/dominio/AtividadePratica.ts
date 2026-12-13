@@ -90,6 +90,10 @@ export class AtividadePratica extends ItemAcademico {
         return new Date(this._dataLimite.getTime());
     }
 
+    obterDataConclusao(): Date | undefined {
+        return this.dataConclusao;
+    }
+
     obterOrigem(): "PROFESSOR" | "AUTOESTUDO" {
         return this._origem;
     }
