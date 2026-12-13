@@ -77,6 +77,12 @@ export class TrabalhoEmGrupo extends AtividadePratica {
         return this._etapas.map(etapa => ({ descricao: etapa.titulo, feita: etapa.entregue }));
     }
 
+    validarCadastro(): void {
+        if (this._etapas.length === 0) {
+            throw new Error("Informe pelo menos uma etapa.");
+        }
+    }
+
     podeSerConcluido(): boolean {
         return !this.estaConcluido() && this.verificarConclusaoTotal();
     }

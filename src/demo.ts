@@ -18,6 +18,7 @@ const lista1 = new AtividadePratica("Lista 1", "Exercícios de herança", "POO",
 const lista0 = new AtividadePratica("Lista 0", "Exercícios de classes", "POO", new Date("2026-11-20T00:00"), "PROFESSOR");
 const estudo = new AtividadePratica("Revisar polimorfismo", "Resumo da videoaula", "POO", new Date("2027-06-15T00:00"), "AUTOESTUDO");
 const trabalho = new TrabalhoEmGrupo("Trabalho final", "Organizador Acadêmico", "POO", new Date("2027-06-20T00:00"), ["Ana", "Bruno"], "Desenvolvedor");
+trabalho.adicionarEtapa({ titulo: "Implementar o domínio", responsavel: "Ana", entregue: false });
 const lembrete = new Lembrete("Prova na sexta", "Estudar herança", "POO", "Aviso de Aula");
 
 poo.adicionarItem(lista1);

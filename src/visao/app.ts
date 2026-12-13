@@ -172,13 +172,13 @@ function desenharInicio(): void {
     }
 
     app.append(
+        criarTitulo("Mural de lembretes fixados", fixados.length),
+        criarGrade(fixados, true, "Nenhum lembrete fixado."),
         indicadores,
         criarTitulo("Atividades em atraso", atrasadas.length),
         criarLinhas(atrasadas, "atrasadas", "Nenhuma atividade atrasada. Muito bem!"),
         criarTitulo("Próximos prazos da semana", proximos.length),
         criarLinhas(proximos, "pendentes", "Sem prazos nos próximos 7 dias."),
-        criarTitulo("Mural de lembretes fixados", fixados.length),
-        criarLinhas(fixados, "fixados", "Nenhum lembrete fixado."),
         criarTitulo("Disciplinas", estudante.listarWorkspaces().length),
         disciplinas
     );

@@ -104,6 +104,7 @@ export abstract class ItemAcademico {
     podeSerFixado(): boolean {
         return false;
     }
+    validarCadastro(): void {}
     marcarTarefa(_descricao: string): void {
         throw new Error("Este item não tem tarefas.");
     }

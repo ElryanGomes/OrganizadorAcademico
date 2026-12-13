@@ -80,13 +80,7 @@ function adicionarItem(workspace: Workspace, dados: FormData): void {
         const colegas = ler("colegas").split(",").map(nome => nome.trim()).filter(nome => nome.length > 0);
         const trabalho = new TrabalhoEmGrupo(titulo, descricao, workspace.codigo, dataLimite, colegas, ler("papel"));
 
-        const etapas = separarLinhas(ler("tarefas"));
-
-        if (etapas.length === 0) {
-            throw new Error("Informe pelo menos uma etapa.");
-        }
-
-        for (const etapa of etapas) {
+        for (const etapa of separarLinhas(ler("tarefas"))) {
             const [nomeDaEtapa = "", responsavel = ""] = etapa.split(";").map(parte => parte.trim());
             trabalho.adicionarEtapa({ titulo: nomeDaEtapa, responsavel: responsavel || "Eu", entregue: false });
         }
