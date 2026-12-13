@@ -7,8 +7,21 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-    <h1>Organizador Acadêmico</h1>
+  <aside class="lateral">
+    <div class="marca">
+      <span class="marca-icone">✓</span>
+      <span>Organizador<br /><strong>Acadêmico</strong></span>
+    </div>
+    <nav id="menu"></nav>
+    <button type="button" id="restaurar" class="botao-texto">↺ Restaurar exemplo</button>
+  </aside>
+
   <main id="app"></main>
+
+  <button type="button" id="novo" class="botao-flutuante">＋ Novo</button>
+  <dialog id="janela"></dialog>
+  <div id="aviso" role="status"></div>
+
   <script type="module" src="../../dist/visao/app.js"></script>
 </body>
 </html>

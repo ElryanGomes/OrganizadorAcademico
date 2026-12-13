@@ -25,3 +25,7 @@ export function salvarEstudante(estudante: Estudante): void {
     const dados = serializarEstudante(estudante);
     localStorage.setItem(CHAVE, JSON.stringify(dados));
 }
+
+export function restaurarDados(): void {
+    localStorage.removeItem(CHAVE);
+}
