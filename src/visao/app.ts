@@ -185,13 +185,21 @@ function desenharInicio(): void {
     );
 }
 
-// pede ao Domínio a ordem, o filtro e a busca; a tela só cruza os resultados
+// o Dashboard ordena todas as disciplinas; o Workspace ordena só a dele
+function ordenar(origem: Workspace | Dashboard): ItemAcademico[] {
+    if (ordem === "cadastro") {
+        return origem.ordenarPorDataCriacao();
+    }
+
+    if (ordem === "origem") {
+        return origem.ordenarPorOrigem();
+    }
+
+    return origem.ordenarPorPrazo();
+}
+
+// pede ao Domínio o filtro e a busca; a tela só cruza os resultados
 function consultar(workspace: Workspace): ItemAcademico[] {
-    const ordenados: Record<string, () => ItemAcademico[]> = {
-        prazo: () => workspace.ordenarPorPrazo(),
-        cadastro: () => workspace.ordenarPorDataCriacao(),
-        origem: () => workspace.ordenarPorOrigem(),
-    };
     const filtrados: Record<string, () => ItemAcademico[]> = {
         tudo: () => workspace.listarItens(),
         pendentes: () => workspace.listarAtividadesPendentes(),
@@ -202,26 +210,17 @@ function consultar(workspace: Workspace): ItemAcademico[] {
 
     const doFiltro = filtrados[filtro]?.() ?? [];
     const daBusca = workspace.buscarPorTexto(busca);
-    const emOrdem = ordenados[ordem]?.() ?? [];
-
-    return emOrdem.filter(item => doFiltro.includes(item) && daBusca.includes(item));
+    return doFiltro.filter(item => daBusca.includes(item));
 }
 
 function desenharResultados(resultados: HTMLElement): void {
     resultados.replaceChildren();
 
     if (pagina === "atividades") {
-        for (const workspace of estudante.listarWorkspaces()) {
-            const itens = consultar(workspace);
+        const encontrados = estudante.listarWorkspaces().flatMap(consultar);
+        const itens = ordenar(dashboard).filter(item => encontrados.includes(item));
 
-            if (itens.length > 0) {
-                resultados.append(criarTitulo(workspace.nome, itens.length), criarGrade(itens, false, ""));
-            }
-        }
-
-        if (resultados.childElementCount === 0) {
-            resultados.appendChild(criar("p", "vazio", "Nada encontrado."));
-        }
+        resultados.append(criarTitulo("Resultado", itens.length), criarGrade(itens, true, "Nada encontrado."));
 
         return;
     }
@@ -232,7 +231,8 @@ function desenharResultados(resultados: HTMLElement): void {
         return;
     }
 
-    const itens = consultar(workspace);
+    const encontrados = consultar(workspace);
+    const itens = ordenar(workspace).filter(item => encontrados.includes(item));
     const semConsulta = filtro === "tudo" && busca.trim() === "";
     const fixados = semConsulta ? workspace.filtrarLembretesFixados() : [];
     const demais = itens.filter(item => !fixados.includes(item));
