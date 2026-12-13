@@ -45,17 +45,17 @@ export class Dashboard {
     obterAtividadesAtrasadas(): ItemAcademico[] {
         const atividadesAtrasadas: ItemAcademico[] = [];
 
-    const hoje = new Date();
+        const hoje = new Date();
 
-    for (const workspace of this._estudante.listarWorkspaces()) {
-        const itensAtrasados = workspace.listarAtrasados(hoje);
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            const itensAtrasados = workspace.listarAtrasados(hoje);
 
-        for (const item of itensAtrasados) {
-            atividadesAtrasadas.push(item);
+            for (const item of itensAtrasados) {
+                atividadesAtrasadas.push(item);
+            }
         }
-    }
 
-    return atividadesAtrasadas;
+        return atividadesAtrasadas;
     }
 
     obterLembretesFixados(): ItemAcademico[] {
@@ -114,7 +114,45 @@ export class Dashboard {
     }
 
     contarAtividadesConcluidasNoMes(): number {
-        throw new Error("Não implementado");
+        let totalConcluidas = 0;
+
+        const hoje = new Date();
+
+        const inicioMes = new Date(
+            hoje.getFullYear(),
+            hoje.getMonth(),
+            1
+        );
+
+        const fimMes = new Date(
+            hoje.getFullYear(),
+            hoje.getMonth() + 1,
+            0
+        );
+
+        fimMes.setHours(23, 59, 59, 999);
+
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            for (const item of workspace.listarItens()) {
+                if (!item.estaConcluido()) {
+                    continue;
+                }
+
+                if (item instanceof AtividadePratica) {
+                    const dataConclusao = item.dataConclusao;
+
+                    if (
+                        dataConclusao !== undefined &&
+                        dataConclusao >= inicioMes &&
+                        dataConclusao <= fimMes
+                    ) {
+                        totalConcluidas++;
+                    }
+                }
+            }
+        }
+
+        return totalConcluidas;
     }
 
     contarPendenciasPorDisciplina(): Map<string, number> {
