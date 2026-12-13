@@ -1,3 +1,8 @@
+export interface Tarefa {
+    descricao: string;
+    feita: boolean;
+}
+
 export abstract class ItemAcademico {
     protected readonly _id: string;
     protected readonly _titulo: string;
@@ -68,5 +73,32 @@ export abstract class ItemAcademico {
     }
     obterOrigem(): "PROFESSOR" | "AUTOESTUDO" | undefined {
         return undefined;
+    }
+    obterDetalhes(): string {
+        return "";
+    }
+    obterEtiqueta(): string | undefined {
+        return undefined;
+    }
+    obterDataAviso(): Date | undefined {
+        return undefined;
+    }
+    obterLinkEntrega(): string | undefined {
+        return undefined;
+    }
+    obterTarefas(): Tarefa[] {
+        return [];
+    }
+    obterProgresso(): number {
+        return 0;
+    }
+    marcarTarefa(_descricao: string): void {
+        throw new Error("Este item não tem tarefas.");
+    }
+    concluir(): void {
+        throw new Error("Este item não pode ser concluído.");
+    }
+    alternarFixacao(): void {
+        throw new Error("Este item não pode ser fixado.");
     }
 }

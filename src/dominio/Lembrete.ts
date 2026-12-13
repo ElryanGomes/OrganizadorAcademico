@@ -44,6 +44,14 @@ export class Lembrete extends ItemAcademico {
         return this._arquivado;
     }
 
+    obterEtiqueta(): string {
+        return this._etiqueta;
+    }
+
+    obterDataAviso(): Date | undefined {
+        return this.dataAviso;
+    }
+
     alternarFixacao(): void {
         this._fixado = !this._fixado;
     }

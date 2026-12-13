@@ -1,4 +1,5 @@
 import { AtividadePratica } from "./AtividadePratica.js";
+import type { Tarefa } from "./ItemAcademico.js";
 
 export interface EtapaTrabalho {
     titulo: string;
@@ -61,6 +62,22 @@ export class TrabalhoEmGrupo extends AtividadePratica {
     }
     obterCategoria(): string {
         return "Trabalho em Grupo";
+    }
+
+    obterDetalhes(): string {
+        return `Equipe: ${this._colegasDeEquipe.join(", ")} · Seu papel: ${this._papelDoAluno}`;
+    }
+
+    obterTarefas(): Tarefa[] {
+        return this._etapas.map(etapa => ({ descricao: etapa.titulo, feita: etapa.entregue }));
+    }
+
+    obterProgresso(): number {
+        return this.calcularProgresso();
+    }
+
+    marcarTarefa(descricao: string): void {
+        this.marcarEtapaComoEntregue(descricao);
     }
 
     obterExibicaoFormatada(): string {

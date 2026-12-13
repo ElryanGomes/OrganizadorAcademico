@@ -1,4 +1,5 @@
 import { ItemAcademico } from "./ItemAcademico.js";
+import type { Tarefa } from "./ItemAcademico.js";
 export interface ItemChecklist {
     descricao: string;
     feita: boolean;
@@ -88,6 +89,26 @@ export class AtividadePratica extends ItemAcademico {
 
     obterDataLimite(): Date {
         return new Date(this._dataLimite.getTime());
+    }
+
+    obterLinkEntrega(): string | undefined {
+        return this._linkEntrega;
+    }
+
+    obterTarefas(): Tarefa[] {
+        return this.checklist;
+    }
+
+    obterProgresso(): number {
+        return this.calcularProgressoChecklist();
+    }
+
+    marcarTarefa(descricao: string): void {
+        this.marcarItemChecklist({ descricao, feita: true });
+    }
+
+    concluir(): void {
+        this.marcarComoConcluida();
     }
 
     obterDataConclusao(): Date | undefined {
