@@ -1,6 +1,5 @@
 import { Estudante } from "./Estudante.js";
 import { ItemAcademico } from "./ItemAcademico.js";
-import { AtividadePratica } from "./AtividadePratica.js";
 
 export class Dashboard {
     private readonly _estudante: Estudante;
@@ -38,6 +37,13 @@ export class Dashboard {
                 }
             }
         }
+
+        proximosPrazos.sort((primeiro, segundo) => {
+            const prazoPrimeiro = primeiro.obterDataLimite()?.getTime() ?? 0;
+            const prazoSegundo = segundo.obterDataLimite()?.getTime() ?? 0;
+
+            return prazoPrimeiro - prazoSegundo;
+        });
 
         return proximosPrazos;
     }
@@ -96,16 +102,14 @@ export class Dashboard {
                     continue;
                 }
 
-                if (item instanceof AtividadePratica) {
-                    const dataConclusao = item.dataConclusao;
+                const dataConclusao = item.obterDataConclusao();
 
-                    if (
-                        dataConclusao !== undefined &&
-                        dataConclusao >= inicioSemana &&
-                        dataConclusao <= fimSemana
-                    ) {
-                        totalConcluidas++;
-                    }
+                if (
+                    dataConclusao !== undefined &&
+                    dataConclusao >= inicioSemana &&
+                    dataConclusao <= fimSemana
+                ) {
+                    totalConcluidas++;
                 }
             }
         }
@@ -138,16 +142,14 @@ export class Dashboard {
                     continue;
                 }
 
-                if (item instanceof AtividadePratica) {
-                    const dataConclusao = item.dataConclusao;
+                const dataConclusao = item.obterDataConclusao();
 
-                    if (
-                        dataConclusao !== undefined &&
-                        dataConclusao >= inicioMes &&
-                        dataConclusao <= fimMes
-                    ) {
-                        totalConcluidas++;
-                    }
+                if (
+                    dataConclusao !== undefined &&
+                    dataConclusao >= inicioMes &&
+                    dataConclusao <= fimMes
+                ) {
+                    totalConcluidas++;
                 }
             }
         }
@@ -159,7 +161,7 @@ export class Dashboard {
         const pendenciasPorDisciplina = new Map<string, number>();
 
         for (const workspace of this._estudante.listarWorkspaces()) {
-            const quantidadePendencias = workspace.listarPendentes().length;
+            const quantidadePendencias = workspace.listarAtividadesPendentes().length;
 
             pendenciasPorDisciplina.set(workspace.nome, quantidadePendencias);
         }

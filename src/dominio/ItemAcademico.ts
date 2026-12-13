@@ -63,6 +63,9 @@ export abstract class ItemAcademico {
     obterDataLimite(): Date | undefined {
         return undefined;
     }
+    obterDataConclusao(): Date | undefined {
+        return undefined;
+    }
     obterOrigem(): "PROFESSOR" | "AUTOESTUDO" | undefined {
         return undefined;
     }
