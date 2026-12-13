@@ -170,7 +170,6 @@ export class Dashboard {
     }
 
     ordenarPorPrazo(): ItemAcademico[] {
-        // quem não tem prazo vai para o fim
         const semPrazo = Number.MAX_SAFE_INTEGER;
 
         return this.listarTodosOsItens().sort((primeiro, segundo) => {

@@ -141,7 +141,6 @@ function serializarItemAcademico(
     item: ItemAcademico
 ): ItemAcademicoDTO {
 
-    // Cada item chama a função do seu próprio tipo (polimorfismo).
     return item.converter<ItemAcademicoDTO>({
         atividade: serializarAtividadePratica,
         trabalho: serializarTrabalhoEmGrupo,

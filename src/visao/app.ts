@@ -11,7 +11,6 @@ const CORES = ["#5b4ee6", "#0f8f8a", "#d2586b", "#c27713", "#2f7ad1", "#7a8b1f"]
 let estudante = carregarEstudante();
 let dashboard = new Dashboard(estudante);
 
-// página aberta: "inicio", "atividades" ou o código de uma disciplina
 let pagina = "inicio";
 let filtro = "tudo";
 let ordem = "prazo";
@@ -30,7 +29,6 @@ function avisar(texto: string, erro = false): void {
     relogioDoAviso = window.setTimeout(() => (aviso.className = ""), 3000);
 }
 
-// faz a mudança no Domínio, salva e redesenha; mostra o erro se o Domínio recusar
 function executar(acao: () => void, mensagem = "Salvo!"): boolean {
     try {
         acao();
@@ -101,7 +99,6 @@ function criarCapa(titulo: string, subtitulo: string): HTMLElement {
     return capa;
 }
 
-// lista curta da tela inicial: uma linha por item, com atalho para a disciplina
 function criarLinhas(itens: ItemAcademico[], filtroAoAbrir: string, vazio: string): HTMLElement {
     const lista = criar("div", "linhas");
 
@@ -185,7 +182,6 @@ function desenharInicio(): void {
     );
 }
 
-// o Dashboard ordena todas as disciplinas; o Workspace ordena só a dele
 function ordenar(origem: Workspace | Dashboard): ItemAcademico[] {
     if (ordem === "cadastro") {
         return origem.ordenarPorDataCriacao();
@@ -198,7 +194,6 @@ function ordenar(origem: Workspace | Dashboard): ItemAcademico[] {
     return origem.ordenarPorPrazo();
 }
 
-// pede ao Domínio o filtro e a busca; a tela só cruza os resultados
 function consultar(workspace: Workspace): ItemAcademico[] {
     const filtrados: Record<string, () => ItemAcademico[]> = {
         tudo: () => workspace.listarItens(),

@@ -68,7 +68,6 @@ export function criarCartao(item: ItemAcademico, disciplina: string, acoes: Acoe
         cartao.appendChild(criar("p", "", item.obterDetalhes()));
     }
 
-    // só vira link se for um endereço da web
     const link = item.obterLinkEntrega();
     if (link && /^https?:\/\//i.test(link)) {
         const ancora = criar("a", "", "Abrir link de entrega ↗");
@@ -97,7 +96,6 @@ export function criarCartao(item: ItemAcademico, disciplina: string, acoes: Acoe
 
     const botoes = criar("div", "acoes");
 
-    // quem tem prazo é atividade; quem não tem é lembrete
     if (item.obterDataLimite() === undefined) {
         const texto = item.estaFixado() ? "Desafixar" : "📌 Fixar";
         botoes.appendChild(criarBotao(texto, "botao", () => acoes.alternarFixacao(item)));

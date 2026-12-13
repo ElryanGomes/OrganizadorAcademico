@@ -32,7 +32,6 @@ function criarSelecao(rotulo: string, nome: string, opcoes: [string, string][]):
     return label;
 }
 
-// uma linha por item, sem vazias e sem repetidas
 function separarLinhas(texto: string): string[] {
     const linhas = texto.split("\n").map(linha => linha.trim()).filter(linha => linha.length > 0);
     return [...new Set(linhas)];
@@ -160,7 +159,6 @@ export function abrirFormulario(
             try {
                 adicionarItem(workspace as Workspace, dados);
             } catch (erro) {
-                // mostra o motivo dentro da janela, onde dá para ler
                 mensagem.textContent = erro instanceof Error ? erro.message : "Não foi possível salvar.";
                 throw erro;
             }

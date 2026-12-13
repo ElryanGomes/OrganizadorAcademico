@@ -27,7 +27,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--principal); outline-offset: 2px; }
 
-/* Menu lateral */
 .lateral {
   position: sticky;
   top: 0;
@@ -59,7 +58,6 @@ button { cursor: pointer; }
 .menu-item.ativo { background: #edebfd; color: var(--principal); font-weight: 600; }
 .bolinha { width: 11px; height: 11px; border-radius: 50%; background: var(--cor, var(--principal)); flex: none; }
 
-/* Conteúdo */
 main { padding: 30px clamp(16px, 4vw, 48px) 110px; max-width: 1150px; width: 100%; }
 
 .capa {
@@ -85,13 +83,11 @@ h2 { font-size: 17px; margin: 30px 0 14px; display: flex; align-items: center; g
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; align-items: start; }
 .vazio { color: var(--suave); border: 2px dashed var(--borda); border-radius: 16px; padding: 22px; text-align: center; grid-column: 1 / -1; }
 
-/* Indicadores */
 .indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 18px; }
 .indicador { background: var(--superficie); border-radius: 16px; padding: 18px; box-shadow: var(--sombra); border-top: 4px solid var(--cor, var(--principal)); }
 .indicador strong { display: block; font-size: 32px; color: var(--cor, var(--principal)); }
 .indicador span { color: var(--suave); font-size: 13px; }
 
-/* Cartões de disciplina */
 .disciplina {
   border: 0; text-align: left; padding: 0;
   background: var(--superficie); border-radius: 18px; overflow: hidden; box-shadow: var(--sombra);
@@ -102,7 +98,6 @@ h2 { font-size: 17px; margin: 30px 0 14px; display: flex; align-items: center; g
 .disciplina-topo strong { display: block; font-size: 17px; }
 .disciplina-corpo { display: block; padding: 14px 18px 18px; color: var(--suave); font-size: 14px; }
 
-/* Cartões de item */
 .cartao {
   background: var(--superficie); border-radius: 16px; padding: 18px; box-shadow: var(--sombra);
   border-left: 5px solid var(--cor);
@@ -129,7 +124,6 @@ h2 { font-size: 17px; margin: 30px 0 14px; display: flex; align-items: center; g
 .tarefa input:checked + span { text-decoration: line-through; color: var(--suave); }
 .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 
-/* Botões e campos */
 .botao, .botao-texto {
   border: 1px solid var(--borda); background: var(--superficie);
   border-radius: 10px; padding: 7px 14px; font-size: 14px;
@@ -158,7 +152,6 @@ input, select, textarea { border: 1px solid var(--borda); background: var(--supe
 .filtro { border: 1px solid var(--borda); background: var(--superficie); border-radius: 30px; padding: 6px 15px; font-size: 14px; transition: background 0.2s; }
 .filtro.ativo { background: var(--principal); border-color: var(--principal); color: #fff; }
 
-/* Janela de cadastro */
 dialog {
   margin: auto; border: 0; border-radius: 20px; padding: 26px; color: var(--texto);
   width: min(520px, calc(100vw - 28px)); box-shadow: var(--sombra-alta);
@@ -180,7 +173,6 @@ textarea { resize: vertical; min-height: 68px; }
 #aviso.visivel { transform: translate(-50%, 0); opacity: 1; }
 #aviso.erro { background: var(--perigo); }
 
-/* Animações: só quando se troca de página */
 main.animar > * { animation: surgir 0.4s ease-out both; }
 main.animar .grade > * { animation: surgir 0.45s ease-out both; }
 main.animar .grade > :nth-child(2) { animation-delay: 0.06s; }
@@ -204,7 +196,6 @@ main.animar .barra div { animation: encher 0.8s ease-out; }
   * { animation: none !important; transition: none !important; }
 }
 
-/* Listas curtas da tela inicial */
 .linhas { display: flex; flex-direction: column; gap: 8px; }
 .linha { display: flex; align-items: center; gap: 12px; background: var(--superficie); border-radius: 12px; padding: 10px 14px; box-shadow: var(--sombra); }
 .linha.atrasado { background: #fff6f7; }
