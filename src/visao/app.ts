@@ -196,6 +196,20 @@ function ordenar(origem: Workspace | Dashboard): ItemAcademico[] {
     return origem.ordenarPorPrazo();
 }
 
+function consultarNoPainel(): ItemAcademico[] {
+    const filtrados: Record<string, () => ItemAcademico[]> = {
+        tudo: () => dashboard.listarTodosOsItens(),
+        pendentes: () => dashboard.listarAtividadesPendentes(),
+        concluidas: () => dashboard.listarConcluidos(),
+        atrasadas: () => dashboard.obterAtividadesAtrasadas(),
+        fixados: () => dashboard.obterLembretesFixados(),
+    };
+
+    const doFiltro = filtrados[filtro]?.() ?? [];
+    const daBusca = dashboard.buscarPorTexto(busca);
+    return doFiltro.filter(item => daBusca.includes(item));
+}
+
 function consultar(workspace: Workspace): ItemAcademico[] {
     const filtrados: Record<string, () => ItemAcademico[]> = {
         tudo: () => workspace.listarItens(),
@@ -214,7 +228,7 @@ function desenharResultados(resultados: HTMLElement): void {
     resultados.replaceChildren();
 
     if (pagina === "atividades") {
-        const encontrados = estudante.listarWorkspaces().flatMap(consultar);
+        const encontrados = consultarNoPainel();
         const itens = ordenar(dashboard).filter(item => encontrados.includes(item));
 
         resultados.append(criarTitulo("Resultado", itens.length), criarGrade(itens, true, "Nada encontrado."));

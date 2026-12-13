@@ -169,6 +169,18 @@ export class Dashboard {
         return todosOsItens;
     }
 
+    listarAtividadesPendentes(): ItemAcademico[] {
+        return this._estudante.listarWorkspaces().flatMap(workspace => workspace.listarAtividadesPendentes());
+    }
+
+    listarConcluidos(): ItemAcademico[] {
+        return this._estudante.listarWorkspaces().flatMap(workspace => workspace.listarConcluidos());
+    }
+
+    buscarPorTexto(texto: string): ItemAcademico[] {
+        return this._estudante.listarWorkspaces().flatMap(workspace => workspace.buscarPorTexto(texto));
+    }
+
     ordenarPorPrazo(): ItemAcademico[] {
         const semPrazo = Number.MAX_SAFE_INTEGER;
 
