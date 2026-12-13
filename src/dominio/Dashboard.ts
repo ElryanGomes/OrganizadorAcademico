@@ -45,17 +45,17 @@ export class Dashboard {
     obterAtividadesAtrasadas(): ItemAcademico[] {
         const atividadesAtrasadas: ItemAcademico[] = [];
 
-    const hoje = new Date();
+        const hoje = new Date();
 
-    for (const workspace of this._estudante.listarWorkspaces()) {
-        const itensAtrasados = workspace.listarAtrasados(hoje);
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            const itensAtrasados = workspace.listarAtrasados(hoje);
 
-        for (const item of itensAtrasados) {
-            atividadesAtrasadas.push(item);
+            for (const item of itensAtrasados) {
+                atividadesAtrasadas.push(item);
+            }
         }
-    }
 
-    return atividadesAtrasadas;
+        return atividadesAtrasadas;
     }
 
     obterLembretesFixados(): ItemAcademico[] {
@@ -118,7 +118,15 @@ export class Dashboard {
     }
 
     contarPendenciasPorDisciplina(): Map<string, number> {
-        throw new Error("Não implementado");
+        const pendenciasPorDisciplina = new Map<string, number>();
+
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            const quantidadePendencias = workspace.listarPendentes().length;
+
+            pendenciasPorDisciplina.set(workspace.nome, quantidadePendencias);
+        }
+
+        return pendenciasPorDisciplina;
     }
 
 }
