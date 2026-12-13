@@ -51,7 +51,7 @@ function camposDoTipo(tipo: string): HTMLElement[] {
             criarCampo("Prazo", "dataLimite", "date", true),
             criarCampo("Colegas (separados por vírgula)", "colegas", "text", true),
             criarCampo("Seu papel", "papel", "text", true),
-            criarCampo("Etapas (uma por linha)", "tarefas", "area", true),
+            criarCampo("Etapas (uma por linha: etapa; responsável)", "tarefas", "area", true),
         ];
     }
 
@@ -82,7 +82,8 @@ function adicionarItem(workspace: Workspace, dados: FormData): void {
         const trabalho = new TrabalhoEmGrupo(titulo, descricao, workspace.codigo, dataLimite, colegas, ler("papel"));
 
         for (const etapa of separarLinhas(ler("tarefas"))) {
-            trabalho.adicionarEtapa({ titulo: etapa, responsavel: ler("papel"), entregue: false });
+            const [nomeDaEtapa = "", responsavel = ""] = etapa.split(";").map(parte => parte.trim());
+            trabalho.adicionarEtapa({ titulo: nomeDaEtapa, responsavel: responsavel || "Eu", entregue: false });
         }
 
         workspace.adicionarItem(trabalho);
