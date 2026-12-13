@@ -3,7 +3,8 @@ import { TrabalhoEmGrupo } from "../dominio/TrabalhoEmGrupo.js";
 import { Lembrete } from "../dominio/Lembrete.js";
 import { ItemAcademico } from "../dominio/ItemAcademico.js";
 import { Workspace } from "../dominio/Workspace.js";
-import type { AtividadePraticaDTO, TrabalhoEmGrupoDTO, LembreteDTO, ItemAcademicoDTO, WorkspaceDTO } from "./dtos.js";
+import { Estudante } from "../dominio/Estudante.js";
+import type { AtividadePraticaDTO, TrabalhoEmGrupoDTO, LembreteDTO, ItemAcademicoDTO, WorkspaceDTO, EstudanteDTO } from "./dtos.js";
 import { validarDados } from "./validar-dados.js";
 
 export function converterData(data: string): Date {
@@ -104,6 +105,16 @@ export function hidratarWorkspace(dto: WorkspaceDTO): Workspace {
     }
 
     return workspace;
+}
+
+export function hidratarEstudante(dto: EstudanteDTO): Estudante {
+    const estudante = new Estudante(dto.nome);
+
+    for (const workspaceDTO of dto.workspaces) {
+        estudante.adicionarWorkspace(hidratarWorkspace(workspaceDTO));
+    }
+
+    return estudante;
 }
 
 export function carregarDadosIniciais(): Workspace[] {

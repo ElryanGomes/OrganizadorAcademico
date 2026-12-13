@@ -157,6 +157,57 @@ export class Dashboard {
         return totalConcluidas;
     }
 
+    listarTodosOsItens(): ItemAcademico[] {
+        const todosOsItens: ItemAcademico[] = [];
+
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            for (const item of workspace.listarItens()) {
+                todosOsItens.push(item);
+            }
+        }
+
+        return todosOsItens;
+    }
+
+    listarAtividadesPendentes(): ItemAcademico[] {
+        return this._estudante.listarWorkspaces().flatMap(workspace => workspace.listarAtividadesPendentes());
+    }
+
+    listarConcluidos(): ItemAcademico[] {
+        return this._estudante.listarWorkspaces().flatMap(workspace => workspace.listarConcluidos());
+    }
+
+    buscarPorTexto(texto: string): ItemAcademico[] {
+        return this._estudante.listarWorkspaces().flatMap(workspace => workspace.buscarPorTexto(texto));
+    }
+
+    ordenarPorPrazo(): ItemAcademico[] {
+        const semPrazo = Number.MAX_SAFE_INTEGER;
+
+        return this.listarTodosOsItens().sort((primeiro, segundo) => {
+            const prazoPrimeiro = primeiro.obterDataLimite()?.getTime() ?? semPrazo;
+            const prazoSegundo = segundo.obterDataLimite()?.getTime() ?? semPrazo;
+
+            return prazoPrimeiro - prazoSegundo;
+        });
+    }
+
+    ordenarPorDataCriacao(): ItemAcademico[] {
+        return this.listarTodosOsItens().sort((primeiro, segundo) => {
+            return primeiro.dataCriacao.getTime() - segundo.dataCriacao.getTime();
+        });
+    }
+
+    ordenarPorOrigem(): ItemAcademico[] {
+        const itens = this.listarTodosOsItens();
+
+        const doProfessor = itens.filter(item => item.obterOrigem() === "PROFESSOR");
+        const deAutoestudo = itens.filter(item => item.obterOrigem() === "AUTOESTUDO");
+        const semOrigem = itens.filter(item => item.obterOrigem() === undefined);
+
+        return doProfessor.concat(deAutoestudo, semOrigem);
+    }
+
     contarPendenciasPorDisciplina(): Map<string, number> {
         const pendenciasPorDisciplina = new Map<string, number>();
 

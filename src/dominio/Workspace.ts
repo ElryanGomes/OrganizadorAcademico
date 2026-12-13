@@ -50,6 +50,8 @@ export class Workspace {
             throw new Error("Já existe um item com esse ID neste Workspace.")
         }
 
+        item.validarCadastro();
+
         this._itens.push(item);
 
     }
@@ -80,7 +82,7 @@ export class Workspace {
     }
 
     listarAtividadesPendentes(): ItemAcademico[] {
-        return this.listarPendentes().filter(item => item.obterDataLimite() !== undefined);
+        return this.listarPendentes().filter(item => item.contaComoAtividade());
     }
 
     listarConcluidos(): ItemAcademico[] {
@@ -92,7 +94,7 @@ export class Workspace {
     }
 
     calcularTotalAtividades(): number {
-        return this._itens.filter(item => item.obterDataLimite() !== undefined).length;
+        return this._itens.filter(item => item.contaComoAtividade()).length;
     }
 
     calcularTaxaConclusao(): number {

@@ -2,9 +2,9 @@
 import { Estudante } from "../dominio/Estudante.js";
 import { Workspace } from "../dominio/Workspace.js";
 import { ItemAcademico } from "../dominio/ItemAcademico.js";
-import { AtividadePratica } from "../dominio/AtividadePratica.js";
-import { TrabalhoEmGrupo } from "../dominio/TrabalhoEmGrupo.js";
-import { Lembrete } from "../dominio/Lembrete.js";
+import type { AtividadePratica } from "../dominio/AtividadePratica.js";
+import type { TrabalhoEmGrupo } from "../dominio/TrabalhoEmGrupo.js";
+import type { Lembrete } from "../dominio/Lembrete.js";
 
 import type {
     EstudanteDTO,
@@ -141,26 +141,11 @@ function serializarItemAcademico(
     item: ItemAcademico
 ): ItemAcademicoDTO {
 
-    // Verifica primeiro se o item é um TrabalhoEmGrupo.
-    // Isso precisa acontecer antes de AtividadePratica,
-    // pois TrabalhoEmGrupo herda de AtividadePratica.
-    if (item instanceof TrabalhoEmGrupo) {
-        return serializarTrabalhoEmGrupo(item);
-    }
-
-    // Verifica se o item é uma AtividadePratica.
-    if (item instanceof AtividadePratica) {
-        return serializarAtividadePratica(item);
-    }
-
-    // Verifica se o item é um Lembrete.
-    if (item instanceof Lembrete) {
-        return serializarLembrete(item);
-    }
-
-    // Se o item não corresponder a nenhum tipo conhecido,
-    // lançamos um erro para evitar uma serialização incorreta.
-    throw new Error("Tipo de item acadêmico não reconhecido.");
+    return item.converter<ItemAcademicoDTO>({
+        atividade: serializarAtividadePratica,
+        trabalho: serializarTrabalhoEmGrupo,
+        lembrete: serializarLembrete
+    });
 }
 
 

@@ -166,6 +166,38 @@
                     "fixado": false,
                     "etiqueta": "Material Necessário",
                     "arquivado": false
+                },
+                {
+                    "tipo": "TRABALHO_EM_GRUPO",
+                    "id": "bd-5",
+                    "titulo": "Projeto do banco da clínica",
+                    "descricao": "Modelagem e criação das tabelas em equipe",
+                    "dataCriacao": "2026-12-08",
+                    "workspaceId": "BD",
+                    "dataLimite": "2026-12-23",
+                    "concluida": false,
+                    "colegasDeEquipe": [
+                        "Ana",
+                        "Diego"
+                    ],
+                    "papelDoAluno": "Scripts SQL",
+                    "etapas": [
+                        {
+                            "titulo": "Modelo lógico",
+                            "responsavel": "Ana",
+                            "entregue": true
+                        },
+                        {
+                            "titulo": "Criação das tabelas",
+                            "responsavel": "Elryan",
+                            "entregue": false
+                        },
+                        {
+                            "titulo": "Consultas de teste",
+                            "responsavel": "Diego",
+                            "entregue": false
+                        }
+                    ]
                 }
             ]
         },
@@ -305,6 +337,38 @@
                     "fixado": false,
                     "etiqueta": "Aviso de Aula",
                     "arquivado": false
+                },
+                {
+                    "tipo": "TRABALHO_EM_GRUPO",
+                    "id": "so-4",
+                    "titulo": "Seminário sobre sistemas de arquivos",
+                    "descricao": "Apresentação comparando NTFS e ext4",
+                    "dataCriacao": "2026-12-09",
+                    "workspaceId": "SO",
+                    "dataLimite": "2026-12-26",
+                    "concluida": false,
+                    "colegasDeEquipe": [
+                        "Bruno",
+                        "Carla"
+                    ],
+                    "papelDoAluno": "Slides",
+                    "etapas": [
+                        {
+                            "titulo": "Pesquisa",
+                            "responsavel": "Bruno",
+                            "entregue": true
+                        },
+                        {
+                            "titulo": "Montagem dos slides",
+                            "responsavel": "Elryan",
+                            "entregue": false
+                        },
+                        {
+                            "titulo": "Ensaio",
+                            "responsavel": "Carla",
+                            "entregue": false
+                        }
+                    ]
                 }
             ]
         }

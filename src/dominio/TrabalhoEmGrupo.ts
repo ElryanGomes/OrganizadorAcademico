@@ -1,4 +1,6 @@
 import { AtividadePratica } from "./AtividadePratica.js";
+import type { ConversorDeItem } from "./ConversorDeItem.js";
+import type { Tarefa } from "./ItemAcademico.js";
 
 export interface EtapaTrabalho {
     titulo: string;
@@ -59,8 +61,38 @@ export class TrabalhoEmGrupo extends AtividadePratica {
 
         super.marcarComoConcluida();
     }
+    converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado {
+        return conversor.trabalho(this);
+    }
+
     obterCategoria(): string {
         return "Trabalho em Grupo";
+    }
+
+    obterDetalhes(): string {
+        return `Equipe: ${this._colegasDeEquipe.join(", ")} · Seu papel: ${this._papelDoAluno}`;
+    }
+
+    obterTarefas(): Tarefa[] {
+        return this._etapas.map(etapa => ({ descricao: etapa.titulo, feita: etapa.entregue }));
+    }
+
+    validarCadastro(): void {
+        if (this._etapas.length === 0) {
+            throw new Error("Informe pelo menos uma etapa.");
+        }
+    }
+
+    podeSerConcluido(): boolean {
+        return !this.estaConcluido() && this.verificarConclusaoTotal();
+    }
+
+    obterProgresso(): number {
+        return this.calcularProgresso();
+    }
+
+    marcarTarefa(descricao: string): void {
+        this.marcarEtapaComoEntregue(descricao);
     }
 
     obterExibicaoFormatada(): string {
@@ -71,6 +103,16 @@ export class TrabalhoEmGrupo extends AtividadePratica {
     }
 
     adicionarEtapa(etapa: EtapaTrabalho): void {
+        if (etapa.titulo.trim().length === 0) {
+            throw new Error("A etapa precisa de um nome.");
+        }
+
+        for (const existente of this._etapas) {
+            if (existente.titulo === etapa.titulo) {
+                throw new Error(`Já existe uma etapa com o nome "${etapa.titulo}".`);
+            }
+        }
+
         this._etapas.push({ titulo: etapa.titulo, responsavel: etapa.responsavel, entregue: etapa.entregue });
     }
 

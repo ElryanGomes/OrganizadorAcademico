@@ -1,4 +1,5 @@
 import { ItemAcademico } from "./ItemAcademico.js";
+import type { ConversorDeItem } from "./ConversorDeItem.js";
 
 export class Lembrete extends ItemAcademico {
     private _dataAviso: Date | undefined;
@@ -44,6 +45,18 @@ export class Lembrete extends ItemAcademico {
         return this._arquivado;
     }
 
+    obterEtiqueta(): string {
+        return this._etiqueta;
+    }
+
+    obterDataAviso(): Date | undefined {
+        return this.dataAviso;
+    }
+
+    podeSerFixado(): boolean {
+        return true;
+    }
+
     alternarFixacao(): void {
         this._fixado = !this._fixado;
     }
@@ -54,6 +67,10 @@ export class Lembrete extends ItemAcademico {
 
     desarquivar(): void {
         this._arquivado = false;
+    }
+
+    converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado {
+        return conversor.lembrete(this);
     }
 
     obterCategoria(): string {

@@ -1,3 +1,10 @@
+import type { ConversorDeItem } from "./ConversorDeItem.js";
+
+export interface Tarefa {
+    descricao: string;
+    feita: boolean;
+}
+
 export abstract class ItemAcademico {
     protected readonly _id: string;
     protected readonly _titulo: string;
@@ -46,6 +53,7 @@ export abstract class ItemAcademico {
     abstract obterCategoria(): string;
     abstract estaPendente(): boolean;
     abstract obterExibicaoFormatada(): string;
+    abstract converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado;
 
     obterResumo(): string {
         return `${this.obterCategoria()}: ${this._titulo}`;
@@ -68,5 +76,42 @@ export abstract class ItemAcademico {
     }
     obterOrigem(): "PROFESSOR" | "AUTOESTUDO" | undefined {
         return undefined;
+    }
+    obterDetalhes(): string {
+        return "";
+    }
+    obterEtiqueta(): string | undefined {
+        return undefined;
+    }
+    obterDataAviso(): Date | undefined {
+        return undefined;
+    }
+    obterLinkEntrega(): string | undefined {
+        return undefined;
+    }
+    obterTarefas(): Tarefa[] {
+        return [];
+    }
+    obterProgresso(): number {
+        return 0;
+    }
+    podeSerConcluido(): boolean {
+        return false;
+    }
+    contaComoAtividade(): boolean {
+        return false;
+    }
+    podeSerFixado(): boolean {
+        return false;
+    }
+    validarCadastro(): void {}
+    marcarTarefa(_descricao: string): void {
+        throw new Error("Este item não tem tarefas.");
+    }
+    concluir(): void {
+        throw new Error("Este item não pode ser concluído.");
+    }
+    alternarFixacao(): void {
+        throw new Error("Este item não pode ser fixado.");
     }
 }

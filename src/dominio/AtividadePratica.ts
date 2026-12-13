@@ -1,4 +1,6 @@
 import { ItemAcademico } from "./ItemAcademico.js";
+import type { ConversorDeItem } from "./ConversorDeItem.js";
+import type { Tarefa } from "./ItemAcademico.js";
 export interface ItemChecklist {
     descricao: string;
     feita: boolean;
@@ -62,6 +64,10 @@ export class AtividadePratica extends ItemAcademico {
         return copiaChecklist;
     }
 
+    converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado {
+        return conversor.atividade(this);
+    }
+
     obterCategoria(): string {
         return "Atividade Prática";
     }
@@ -88,6 +94,34 @@ export class AtividadePratica extends ItemAcademico {
 
     obterDataLimite(): Date {
         return new Date(this._dataLimite.getTime());
+    }
+
+    obterLinkEntrega(): string | undefined {
+        return this._linkEntrega;
+    }
+
+    obterTarefas(): Tarefa[] {
+        return this.checklist;
+    }
+
+    obterProgresso(): number {
+        return this.calcularProgressoChecklist();
+    }
+
+    marcarTarefa(descricao: string): void {
+        this.marcarItemChecklist({ descricao, feita: true });
+    }
+
+    contaComoAtividade(): boolean {
+        return true;
+    }
+
+    podeSerConcluido(): boolean {
+        return !this._concluida;
+    }
+
+    concluir(): void {
+        this.marcarComoConcluida();
     }
 
     obterDataConclusao(): Date | undefined {
