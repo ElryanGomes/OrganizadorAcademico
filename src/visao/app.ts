@@ -3,7 +3,7 @@ import type { ItemAcademico } from "../dominio/ItemAcademico.js";
 import type { Workspace } from "../dominio/Workspace.js";
 import { carregarEstudante, restaurarDados, salvarEstudante } from "./armazenamento.js";
 import { criarCartao, type AcoesDoCartao } from "./cartao.js";
-import { criar, criarBarra, criarBotao } from "./elementos.js";
+import { criar, criarBotao } from "./elementos.js";
 import { abrirFormulario } from "./formulario.js";
 
 const CORES = ["#5b4ee6", "#0f8f8a", "#d2586b", "#c27713", "#2f7ad1", "#7a8b1f"];
@@ -101,6 +101,37 @@ function criarCapa(titulo: string, subtitulo: string): HTMLElement {
     return capa;
 }
 
+// lista curta da tela inicial: uma linha por item, com atalho para a disciplina
+function criarLinhas(itens: ItemAcademico[], filtroAoAbrir: string, vazio: string): HTMLElement {
+    const lista = criar("div", "linhas");
+
+    for (const item of itens) {
+        const linha = criar("div", "linha");
+        linha.style.setProperty("--cor", corDe(item.workspaceId));
+        linha.classList.toggle("atrasado", item.estaAtrasado());
+
+        const data = item.obterDataLimite() ?? item.obterDataAviso();
+        const disciplina = estudante.buscarWorkspacePorCodigo(item.workspaceId)?.nome ?? item.workspaceId;
+        const quando = data ? ` · ${data.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}` : "";
+
+        const textos = criar("div", "linha-texto");
+        textos.append(criar("strong", "", item.titulo), criar("span", "", disciplina + quando));
+
+        linha.append(
+            criar("span", "bolinha"),
+            textos,
+            criarBotao("Abrir", "botao", () => irPara(item.workspaceId, filtroAoAbrir))
+        );
+        lista.appendChild(linha);
+    }
+
+    if (itens.length === 0) {
+        lista.appendChild(criar("p", "vazio", vazio));
+    }
+
+    return lista;
+}
+
 function desenharInicio(): void {
     const proximos = dashboard.obterProximosPrazos();
     const atrasadas = dashboard.obterAtividadesAtrasadas();
@@ -135,10 +166,7 @@ function desenharInicio(): void {
         topo.append(criar("strong", "", workspace.nome), criar("span", "", workspace.professor));
 
         const corpo = criar("span", "disciplina-corpo");
-        corpo.append(
-            criar("span", "", `${pendencias.get(workspace.nome) ?? 0} pendente(s) · ${workspace.calcularTaxaConclusao()}% concluído`),
-            criarBarra(workspace.calcularTaxaConclusao())
-        );
+        corpo.textContent = `${pendencias.get(workspace.nome) ?? 0} pendente(s) · ${workspace.calcularTaxaConclusao()}% concluído`;
 
         cartao.append(topo, corpo);
         disciplinas.appendChild(cartao);
@@ -147,11 +175,11 @@ function desenharInicio(): void {
     app.append(
         indicadores,
         criarTitulo("Atividades em atraso", atrasadas.length),
-        criarGrade(atrasadas, true, "Nenhuma atividade atrasada. Muito bem!"),
+        criarLinhas(atrasadas, "atrasadas", "Nenhuma atividade atrasada. Muito bem!"),
         criarTitulo("Próximos prazos da semana", proximos.length),
-        criarGrade(proximos, true, "Sem prazos nos próximos 7 dias."),
+        criarLinhas(proximos, "pendentes", "Sem prazos nos próximos 7 dias."),
         criarTitulo("Mural de lembretes fixados", fixados.length),
-        criarGrade(fixados, true, "Nenhum lembrete fixado."),
+        criarLinhas(fixados, "fixados", "Nenhum lembrete fixado."),
         criarTitulo("Disciplinas", estudante.listarWorkspaces().length),
         disciplinas
     );
@@ -311,9 +339,9 @@ function desenhar(animar: boolean): void {
     desenharConsulta();
 }
 
-function irPara(destino: string): void {
+function irPara(destino: string, filtroInicial = "tudo"): void {
     pagina = destino;
-    filtro = "tudo";
+    filtro = filtroInicial;
     busca = "";
     desenhar(true);
     window.scrollTo({ top: 0 });
