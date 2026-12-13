@@ -212,3 +212,6 @@ main.animar .barra div { animation: encher 0.8s ease-out; }
 .linha-texto strong { font-size: 14px; overflow-wrap: anywhere; }
 .linha-texto span { font-size: 12px; color: var(--suave); }
 .linha.atrasado .linha-texto span { color: var(--perigo); }
+
+.erro-formulario { color: var(--perigo); font-size: 14px; }
+.erro-formulario:empty { display: none; }

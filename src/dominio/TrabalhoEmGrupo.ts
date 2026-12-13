@@ -88,6 +88,16 @@ export class TrabalhoEmGrupo extends AtividadePratica {
     }
 
     adicionarEtapa(etapa: EtapaTrabalho): void {
+        if (etapa.titulo.trim().length === 0) {
+            throw new Error("A etapa precisa de um nome.");
+        }
+
+        for (const existente of this._etapas) {
+            if (existente.titulo === etapa.titulo) {
+                throw new Error(`Já existe uma etapa com o nome "${etapa.titulo}".`);
+            }
+        }
+
         this._etapas.push({ titulo: etapa.titulo, responsavel: etapa.responsavel, entregue: etapa.entregue });
     }
 

@@ -109,6 +109,7 @@ export function abrirFormulario(
     salvar: (acao: () => void) => boolean
 ): void {
     const formulario = criar("form");
+    const mensagem = criar("p", "erro-formulario");
     const especificos = criar("div", "campos");
 
     const disciplina = criarSelecao("Disciplina", "disciplina", workspaces.map(w => [w.codigo, w.nome]));
@@ -140,6 +141,7 @@ export function abrirFormulario(
         criarCampo("Título", "titulo", "text", true),
         criarCampo("Descrição", "descricao", "area"),
         especificos,
+        mensagem,
         rodape
     );
 
@@ -148,7 +150,17 @@ export function abrirFormulario(
         const dados = new FormData(formulario);
         const workspace = workspaces.find(w => w.codigo === dados.get("disciplina"));
 
-        if (workspace && salvar(() => adicionarItem(workspace, dados))) {
+        const gravar = () => {
+            try {
+                adicionarItem(workspace as Workspace, dados);
+            } catch (erro) {
+                // mostra o motivo dentro da janela, onde dá para ler
+                mensagem.textContent = erro instanceof Error ? erro.message : "Não foi possível salvar.";
+                throw erro;
+            }
+        };
+
+        if (workspace && salvar(gravar)) {
             janela.close();
         }
     });
