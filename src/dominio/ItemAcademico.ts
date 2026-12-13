@@ -98,6 +98,12 @@ export abstract class ItemAcademico {
     podeSerConcluido(): boolean {
         return false;
     }
+    contaComoAtividade(): boolean {
+        return false;
+    }
+    podeSerFixado(): boolean {
+        return false;
+    }
     marcarTarefa(_descricao: string): void {
         throw new Error("Este item não tem tarefas.");
     }

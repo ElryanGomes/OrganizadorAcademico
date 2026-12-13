@@ -112,6 +112,10 @@ export class AtividadePratica extends ItemAcademico {
         this.marcarItemChecklist({ descricao, feita: true });
     }
 
+    contaComoAtividade(): boolean {
+        return true;
+    }
+
     podeSerConcluido(): boolean {
         return !this._concluida;
     }

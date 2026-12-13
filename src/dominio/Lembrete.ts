@@ -53,6 +53,10 @@ export class Lembrete extends ItemAcademico {
         return this.dataAviso;
     }
 
+    podeSerFixado(): boolean {
+        return true;
+    }
+
     alternarFixacao(): void {
         this._fixado = !this._fixado;
     }
