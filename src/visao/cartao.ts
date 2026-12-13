@@ -99,7 +99,7 @@ export function criarCartao(item: ItemAcademico, disciplina: string, acoes: Acoe
     if (item.obterDataLimite() === undefined) {
         const texto = item.estaFixado() ? "Desafixar" : "📌 Fixar";
         botoes.appendChild(criarBotao(texto, "botao", () => acoes.alternarFixacao(item)));
-    } else if (!item.estaConcluido()) {
+    } else if (item.podeSerConcluido()) {
         botoes.appendChild(criarBotao("✓ Concluir", "botao principal", () => acoes.concluir(item)));
     }
 

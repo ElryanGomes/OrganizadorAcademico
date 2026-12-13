@@ -95,6 +95,9 @@ export abstract class ItemAcademico {
     obterProgresso(): number {
         return 0;
     }
+    podeSerConcluido(): boolean {
+        return false;
+    }
     marcarTarefa(_descricao: string): void {
         throw new Error("Este item não tem tarefas.");
     }

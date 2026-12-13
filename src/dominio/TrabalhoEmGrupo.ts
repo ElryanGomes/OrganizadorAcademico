@@ -77,6 +77,10 @@ export class TrabalhoEmGrupo extends AtividadePratica {
         return this._etapas.map(etapa => ({ descricao: etapa.titulo, feita: etapa.entregue }));
     }
 
+    podeSerConcluido(): boolean {
+        return !this.estaConcluido() && this.verificarConclusaoTotal();
+    }
+
     obterProgresso(): number {
         return this.calcularProgresso();
     }
