@@ -24,3 +24,20 @@ export function criarBarra(porcentagem: number): HTMLElement {
     barra.appendChild(preenchimento);
     return barra;
 }
+
+export function criarLupa(): SVGSVGElement {
+    const espaco = "http://www.w3.org/2000/svg";
+    const lupa = document.createElementNS(espaco, "svg");
+    lupa.setAttribute("viewBox", "0 0 24 24");
+    lupa.setAttribute("aria-hidden", "true");
+
+    const desenho = document.createElementNS(espaco, "path");
+    desenho.setAttribute("d", "M10.5 3a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0-15zM16 16l5 5");
+    desenho.setAttribute("fill", "none");
+    desenho.setAttribute("stroke", "currentColor");
+    desenho.setAttribute("stroke-width", "2.2");
+    desenho.setAttribute("stroke-linecap", "round");
+    lupa.appendChild(desenho);
+
+    return lupa;
+}

@@ -3,10 +3,10 @@ import type { ItemAcademico } from "../dominio/ItemAcademico.js";
 import type { Workspace } from "../dominio/Workspace.js";
 import { carregarEstudante, restaurarDados, salvarEstudante } from "./armazenamento.js";
 import { criarCartao, type AcoesDoCartao } from "./cartao.js";
-import { criar, criarBotao } from "./elementos.js";
+import { criar, criarBotao, criarLupa } from "./elementos.js";
 import { abrirFormulario } from "./formulario.js";
 
-const CORES = ["#5b4ee6", "#0f8f8a", "#d2586b", "#c27713", "#2f7ad1", "#7a8b1f"];
+const CORES = ["#4f46e5", "#0d8f86", "#d6336c", "#c2660c", "#1f6fd1", "#6b8e23"];
 
 let estudante = carregarEstudante();
 let dashboard = new Dashboard(estudante);
@@ -15,11 +15,13 @@ let pagina = "inicio";
 let filtro = "tudo";
 let ordem = "prazo";
 let busca = "";
+let disciplinasAbertas = localStorage.getItem("disciplinas-abertas") !== "nao";
 
 const app = document.getElementById("app") as HTMLElement;
 const menu = document.getElementById("menu") as HTMLElement;
 const janela = document.getElementById("janela") as HTMLDialogElement;
 const aviso = document.getElementById("aviso") as HTMLElement;
+const botaoDoTema = document.getElementById("tema") as HTMLButtonElement;
 let relogioDoAviso = 0;
 
 function avisar(texto: string, erro = false): void {
@@ -117,7 +119,7 @@ function criarLinhas(itens: ItemAcademico[], filtroAoAbrir: string, vazio: strin
         linha.append(
             criar("span", "bolinha"),
             textos,
-            criarBotao("Abrir", "botao", () => irPara(item.workspaceId, filtroAoAbrir))
+            criarBotao("Abrir", "botao abrir", () => irPara(item.workspaceId, filtroAoAbrir))
         );
         lista.appendChild(linha);
     }
@@ -136,7 +138,7 @@ function desenharInicio(): void {
     const pendencias = dashboard.contarPendenciasPorDisciplina();
 
     const hoje = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
-    app.appendChild(criarCapa(`Olá, ${estudante.nome}!`, `Hoje é ${hoje}.`));
+    app.appendChild(criarCapa("Olá, aluno!", `Hoje é ${hoje}.`));
 
     const indicadores = criar("div", "indicadores");
     const numeros: [number, string, string][] = [
@@ -263,7 +265,10 @@ function desenharConsulta(): void {
         desenharResultados(resultados);
     });
 
-    barra.append(campo, selecao);
+    const caixaDeBusca = criar("div", "campo-busca");
+    caixaDeBusca.append(criarLupa(), campo);
+
+    barra.append(caixaDeBusca, selecao);
 
     const filtros = criar("div", "filtros");
     const opcoes = [
@@ -288,7 +293,7 @@ function desenharConsulta(): void {
 function desenharMenu(): void {
     menu.replaceChildren();
 
-    const adicionar = (texto: string, destino: string, cor?: string) => {
+    const adicionar = (lugar: HTMLElement, texto: string, destino: string, cor?: string) => {
         const botao = criarBotao("", destino === pagina ? "menu-item ativo" : "menu-item", () => irPara(destino));
         const bolinha = criar("span", "bolinha");
 
@@ -297,16 +302,37 @@ function desenharMenu(): void {
         }
 
         botao.append(bolinha, criar("span", "", texto));
-        menu.appendChild(botao);
+        lugar.appendChild(botao);
     };
 
-    adicionar("Início", "inicio");
-    adicionar("Todas as atividades", "atividades");
-    menu.appendChild(criar("p", "menu-titulo", "Disciplinas"));
+    adicionar(menu, "Início", "inicio");
+    adicionar(menu, "Todas as atividades", "atividades");
+
+    const grupo = criarBotao("Disciplinas", "menu-grupo", () => {
+        disciplinasAbertas = !disciplinasAbertas;
+        localStorage.setItem("disciplinas-abertas", disciplinasAbertas ? "sim" : "nao");
+        desenharMenu();
+    });
+    grupo.setAttribute("aria-expanded", String(disciplinasAbertas));
+    grupo.appendChild(criar("span", "seta"));
+    menu.appendChild(grupo);
+
+    if (!disciplinasAbertas) {
+        return;
+    }
+
+    const lista = criar("div", "menu-lista");
 
     for (const workspace of estudante.listarWorkspaces()) {
-        adicionar(workspace.nome, workspace.codigo, corDe(workspace.codigo));
+        adicionar(lista, workspace.nome, workspace.codigo, corDe(workspace.codigo));
     }
+
+    menu.appendChild(lista);
+}
+
+function mostrarNomeDoTema(): void {
+    const escuro = document.documentElement.dataset["tema"] === "escuro";
+    botaoDoTema.textContent = escuro ? "☀️ Tema claro" : "🌙 Tema escuro";
 }
 
 function desenhar(animar: boolean): void {
@@ -346,6 +372,15 @@ document.getElementById("novo")?.addEventListener("click", () => {
     const atual = estudante.buscarWorkspacePorCodigo(pagina)?.codigo;
     abrirFormulario(janela, estudante.listarWorkspaces(), atual, acao => executar(acao, "Item adicionado!"));
 });
+
+botaoDoTema.addEventListener("click", () => {
+    const novoTema = document.documentElement.dataset["tema"] === "escuro" ? "claro" : "escuro";
+    document.documentElement.dataset["tema"] = novoTema;
+    localStorage.setItem("tema", novoTema);
+    mostrarNomeDoTema();
+});
+
+mostrarNomeDoTema();
 
 document.getElementById("restaurar")?.addEventListener("click", () => {
     confirmar("Apagar suas mudanças e voltar aos dados de exemplo?", () => {
