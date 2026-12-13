@@ -50,6 +50,8 @@ export class Workspace {
             throw new Error("Já existe um item com esse ID neste Workspace.")
         }
 
+        item.validarCadastro();
+
         this._itens.push(item);
 
     }
