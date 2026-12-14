@@ -9,10 +9,7 @@ function criarCampo(rotulo: string, nome: string, tipo = "text", obrigatorio = f
     const label = criar("label", "campo", rotulo);
     const campo = tipo === "area" ? criar("textarea", "form-control") : criar("input", "form-control");
 
-    if (campo instanceof HTMLInputElement) {
-        campo.type = tipo;
-    }
-
+    campo.setAttribute("type", tipo);
     campo.name = nome;
     campo.required = obrigatorio;
     label.appendChild(campo);
@@ -161,7 +158,7 @@ export function abrirFormulario(
             try {
                 adicionarItem(workspace as Workspace, dados);
             } catch (erro) {
-                mensagem.textContent = erro instanceof Error ? erro.message : "Não foi possível salvar.";
+                mensagem.textContent = (erro as Error).message;
                 throw erro;
             }
         };
