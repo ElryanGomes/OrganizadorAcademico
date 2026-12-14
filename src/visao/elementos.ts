@@ -9,35 +9,42 @@ export function criar<Nome extends keyof HTMLElementTagNameMap>(
     return elemento;
 }
 
-export function criarBotao(texto: string, classe: string, aoClicar: () => void): HTMLButtonElement {
-    const botao = criar("button", classe, texto);
+export function criarIcone(nome: string): HTMLElement {
+    const icone = criar("i", `bi bi-${nome}`);
+    icone.setAttribute("aria-hidden", "true");
+    return icone;
+}
+
+export function criarBotao(texto: string, classe: string, aoClicar: () => void, icone = ""): HTMLButtonElement {
+    const botao = criar("button", classe);
     botao.type = "button";
+
+    if (icone) {
+        botao.appendChild(criarIcone(icone));
+    }
+
+    if (texto) {
+        botao.append(icone ? ` ${texto}` : texto);
+    }
+
     botao.addEventListener("click", aoClicar);
     return botao;
 }
 
-export function criarBarra(porcentagem: number): HTMLElement {
-    const barra = criar("div", "barra");
-    const preenchimento = criar("div");
+export function criarBarra(porcentagem: number, rotulo: string): HTMLElement {
+    const barra = criar("div", "progress barra");
+    barra.setAttribute("role", "progressbar");
+    barra.setAttribute("aria-label", rotulo);
+    barra.setAttribute("aria-valuenow", String(porcentagem));
+    barra.setAttribute("aria-valuemin", "0");
+    barra.setAttribute("aria-valuemax", "100");
+
+    const preenchimento = criar("div", "progress-bar");
     preenchimento.style.width = `${porcentagem}%`;
-    barra.title = `${porcentagem}%`;
     barra.appendChild(preenchimento);
     return barra;
 }
 
-export function criarLupa(): SVGSVGElement {
-    const espaco = "http://www.w3.org/2000/svg";
-    const lupa = document.createElementNS(espaco, "svg");
-    lupa.setAttribute("viewBox", "0 0 24 24");
-    lupa.setAttribute("aria-hidden", "true");
-
-    const desenho = document.createElementNS(espaco, "path");
-    desenho.setAttribute("d", "M10.5 3a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0-15zM16 16l5 5");
-    desenho.setAttribute("fill", "none");
-    desenho.setAttribute("stroke", "currentColor");
-    desenho.setAttribute("stroke-width", "2.2");
-    desenho.setAttribute("stroke-linecap", "round");
-    lupa.appendChild(desenho);
-
-    return lupa;
+export function formatarData(data: Date): string {
+    return data.toLocaleDateString("pt-BR", { day: "numeric", month: "short" });
 }

@@ -6,8 +6,8 @@ import { converterData } from "../persistencia/hidratacao.js";
 import { criar, criarBotao } from "./elementos.js";
 
 function criarCampo(rotulo: string, nome: string, tipo = "text", obrigatorio = false): HTMLElement {
-    const label = criar("label", "", rotulo);
-    const campo = tipo === "area" ? criar("textarea") : criar("input");
+    const label = criar("label", "campo", rotulo);
+    const campo = tipo === "area" ? criar("textarea", "form-control") : criar("input", "form-control");
 
     if (campo instanceof HTMLInputElement) {
         campo.type = tipo;
@@ -20,8 +20,8 @@ function criarCampo(rotulo: string, nome: string, tipo = "text", obrigatorio = f
 }
 
 function criarSelecao(rotulo: string, nome: string, opcoes: [string, string][]): HTMLElement {
-    const label = criar("label", "", rotulo);
-    const selecao = criar("select");
+    const label = criar("label", "campo", rotulo);
+    const selecao = criar("select", "form-select");
     selecao.name = nome;
 
     for (const [valor, texto] of opcoes) {
@@ -107,8 +107,9 @@ export function abrirFormulario(
     codigoAtual: string | undefined,
     salvar: (acao: () => void) => boolean
 ): void {
-    const formulario = criar("form");
-    const mensagem = criar("p", "erro-formulario");
+    const formulario = criar("form", "formulario");
+    const mensagem = criar("p", "alert alert-danger py-2 small mb-0 erro-formulario");
+    mensagem.setAttribute("role", "alert");
     const especificos = criar("div", "campos");
 
     const disciplina = criarSelecao("Disciplina", "disciplina", workspaces.map(w => [w.codigo, w.nome]));
@@ -128,15 +129,22 @@ export function abrirFormulario(
         especificos.replaceChildren(...camposDoTipo(escolhido));
     });
 
-    const enviar = criar("button", "botao principal", "Adicionar");
+    const enviar = criar("button", "btn btn-primary", "Adicionar item");
     enviar.type = "submit";
-    const rodape = criar("div", "rodape");
-    rodape.append(criarBotao("Cancelar", "botao", () => janela.close()), enviar);
+    const rodape = criar("div", "janela-rodape");
+    rodape.append(criarBotao("Cancelar", "btn btn-link text-decoration-none", () => janela.close()), enviar);
+
+    const topo = criar("div", "janela-topo");
+    const fechar = criarBotao("", "btn-close", () => janela.close());
+    fechar.setAttribute("aria-label", "Fechar");
+    topo.append(criar("h2", "janela-titulo", "Novo item"), fechar);
+
+    const linhaDoTopo = criar("div", "campos-lado-a-lado");
+    linhaDoTopo.append(disciplina, tipo);
 
     formulario.append(
-        criar("h2", "", "Novo item"),
-        disciplina,
-        tipo,
+        topo,
+        linhaDoTopo,
         criarCampo("Título", "titulo", "text", true),
         criarCampo("Descrição", "descricao", "area"),
         especificos,
