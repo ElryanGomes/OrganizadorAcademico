@@ -1,5 +1,5 @@
 import { ItemAcademico } from "./ItemAcademico.js";
-import type { ConversorDeItem } from "./ConversorDeItem.js";
+import type { ItemAcademicoDTO } from "../persistencia/dtos.js";
 import type { Tarefa } from "./ItemAcademico.js";
 export interface ItemChecklist {
     descricao: string;
@@ -64,8 +64,21 @@ export class AtividadePratica extends ItemAcademico {
         return copiaChecklist;
     }
 
-    converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado {
-        return conversor.atividade(this);
+    paraDados(): ItemAcademicoDTO {
+        return {
+            tipo: "ATIVIDADE_PRATICA",
+            ...this.obterDadosBasicos(),
+            dataLimite: this.formatarData(this._dataLimite),
+            concluida: this._concluida,
+            ...(this._dataConclusao !== undefined
+                ? { dataConclusao: this.formatarData(this._dataConclusao) }
+                : {}),
+            origem: this._origem,
+            checklist: this.checklist,
+            ...(this._linkEntrega !== undefined
+                ? { linkEntrega: this._linkEntrega }
+                : {})
+        };
     }
 
     obterCategoria(): string {

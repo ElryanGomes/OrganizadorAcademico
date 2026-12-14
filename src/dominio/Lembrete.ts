@@ -1,5 +1,5 @@
 import { ItemAcademico } from "./ItemAcademico.js";
-import type { ConversorDeItem } from "./ConversorDeItem.js";
+import type { ItemAcademicoDTO } from "../persistencia/dtos.js";
 
 export class Lembrete extends ItemAcademico {
     private _dataAviso: Date | undefined;
@@ -69,8 +69,17 @@ export class Lembrete extends ItemAcademico {
         this._arquivado = false;
     }
 
-    converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado {
-        return conversor.lembrete(this);
+    paraDados(): ItemAcademicoDTO {
+        return {
+            tipo: "LEMBRETE",
+            ...this.obterDadosBasicos(),
+            fixado: this._fixado,
+            etiqueta: this._etiqueta,
+            arquivado: this._arquivado,
+            ...(this._dataAviso !== undefined
+                ? { dataAviso: this.formatarData(this._dataAviso) }
+                : {})
+        };
     }
 
     obterCategoria(): string {

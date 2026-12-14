@@ -1,4 +1,4 @@
-import type { ConversorDeItem } from "./ConversorDeItem.js";
+import type { ItemAcademicoBaseDTO, ItemAcademicoDTO } from "../persistencia/dtos.js";
 
 export interface Tarefa {
     descricao: string;
@@ -53,7 +53,25 @@ export abstract class ItemAcademico {
     abstract obterCategoria(): string;
     abstract estaPendente(): boolean;
     abstract obterExibicaoFormatada(): string;
-    abstract converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado;
+    abstract paraDados(): ItemAcademicoDTO;
+
+    protected obterDadosBasicos(): ItemAcademicoBaseDTO {
+        return {
+            id: this._id,
+            titulo: this._titulo,
+            descricao: this._descricao,
+            dataCriacao: this.formatarData(this._dataCriacao),
+            workspaceId: this._workspaceId
+        };
+    }
+
+    protected formatarData(data: Date): string {
+        const ano = data.getFullYear();
+        const mes = String(data.getMonth() + 1).padStart(2, "0");
+        const dia = String(data.getDate()).padStart(2, "0");
+
+        return `${ano}-${mes}-${dia}`;
+    }
 
     obterResumo(): string {
         return `${this.obterCategoria()}: ${this._titulo}`;
