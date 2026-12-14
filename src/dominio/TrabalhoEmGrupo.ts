@@ -1,5 +1,5 @@
 import { AtividadePratica } from "./AtividadePratica.js";
-import type { ConversorDeItem } from "./ConversorDeItem.js";
+import type { ItemAcademicoDTO } from "../persistencia/dtos.js";
 import type { Tarefa } from "./ItemAcademico.js";
 
 export interface EtapaTrabalho {
@@ -61,8 +61,21 @@ export class TrabalhoEmGrupo extends AtividadePratica {
 
         super.marcarComoConcluida();
     }
-    converter<Resultado>(conversor: ConversorDeItem<Resultado>): Resultado {
-        return conversor.trabalho(this);
+    paraDados(): ItemAcademicoDTO {
+        const dataConclusao = this.dataConclusao;
+
+        return {
+            tipo: "TRABALHO_EM_GRUPO",
+            ...this.obterDadosBasicos(),
+            dataLimite: this.formatarData(this.obterDataLimite()),
+            concluida: this.estaConcluido(),
+            ...(dataConclusao !== undefined
+                ? { dataConclusao: this.formatarData(dataConclusao) }
+                : {}),
+            colegasDeEquipe: this.colegasDeEquipe,
+            papelDoAluno: this._papelDoAluno,
+            etapas: this.etapas
+        };
     }
 
     obterCategoria(): string {
