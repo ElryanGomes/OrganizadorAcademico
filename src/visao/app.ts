@@ -45,7 +45,7 @@ function executar(acao: () => void, mensagem = "Alterações salvas."): boolean 
         return true;
     } catch (erro) {
         desenhar();
-        avisar(erro instanceof Error ? erro.message : "Não foi possível salvar.", true);
+        avisar((erro as Error).message, true);
         return false;
     }
 }
