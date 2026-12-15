@@ -1,6 +1,6 @@
 import dadosIniciais from "../dados-iniciais.json" with { type: "json"};
 
-import type { DadosIniciaisDTO } from "./dtos.js";
+import type { DadosIniciaisDTO } from "../dominio/dtos.js";
 
 const tiposValidos = ["ATIVIDADE_PRATICA", "TRABALHO_EM_GRUPO", "LEMBRETE"];
 

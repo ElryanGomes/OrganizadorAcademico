@@ -1,5 +1,5 @@
 import { ItemAcademico } from "./ItemAcademico.js";
-import type { ItemAcademicoDTO } from "../persistencia/dtos.js";
+import type { ItemAcademicoDTO, AtividadePraticaDTO } from "./dtos.js";
 import type { Tarefa } from "./ItemAcademico.js";
 export interface ItemChecklist {
     descricao: string;
@@ -64,21 +64,31 @@ export class AtividadePratica extends ItemAcademico {
         return copiaChecklist;
     }
 
-    paraDados(): ItemAcademicoDTO {
-        return {
+    converterParaSalvar(): ItemAcademicoDTO {
+        const basicos = this.obterDadosBasicos();
+
+        const dados: AtividadePraticaDTO = {
             tipo: "ATIVIDADE_PRATICA",
-            ...this.obterDadosBasicos(),
+            id: basicos.id,
+            titulo: basicos.titulo,
+            descricao: basicos.descricao,
+            dataCriacao: basicos.dataCriacao,
+            workspaceId: basicos.workspaceId,
             dataLimite: this.formatarData(this._dataLimite),
             concluida: this._concluida,
-            ...(this._dataConclusao !== undefined
-                ? { dataConclusao: this.formatarData(this._dataConclusao) }
-                : {}),
             origem: this._origem,
-            checklist: this.checklist,
-            ...(this._linkEntrega !== undefined
-                ? { linkEntrega: this._linkEntrega }
-                : {})
+            checklist: this.checklist
         };
+
+        if (this._dataConclusao !== undefined) {
+            dados.dataConclusao = this.formatarData(this._dataConclusao);
+        }
+
+        if (this._linkEntrega !== undefined) {
+            dados.linkEntrega = this._linkEntrega;
+        }
+
+        return dados;
     }
 
     obterCategoria(): string {

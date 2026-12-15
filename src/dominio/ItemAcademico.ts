@@ -1,4 +1,4 @@
-import type { ItemAcademicoBaseDTO, ItemAcademicoDTO } from "../persistencia/dtos.js";
+import type { ItemAcademicoBaseDTO, ItemAcademicoDTO } from "./dtos.js";
 
 export interface Tarefa {
     descricao: string;
@@ -53,7 +53,7 @@ export abstract class ItemAcademico {
     abstract obterCategoria(): string;
     abstract estaPendente(): boolean;
     abstract obterExibicaoFormatada(): string;
-    abstract paraDados(): ItemAcademicoDTO;
+    abstract converterParaSalvar(): ItemAcademicoDTO;
 
     protected obterDadosBasicos(): ItemAcademicoBaseDTO {
         return {

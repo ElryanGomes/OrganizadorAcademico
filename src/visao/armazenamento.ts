@@ -1,5 +1,5 @@
 import type { Estudante } from "../dominio/Estudante.js";
-import type { EstudanteDTO } from "../persistencia/dtos.js";
+import type { EstudanteDTO } from "../dominio/dtos.js";
 import { hidratarEstudante } from "../persistencia/hidratacao.js";
 import { serializarEstudante } from "../persistencia/serializacao.js";
 import { validarDados } from "../persistencia/validar-dados.js";
