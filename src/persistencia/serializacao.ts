@@ -11,21 +11,11 @@ function serializarWorkspace(
     workspace: Workspace
 ): WorkspaceDTO {
 
-    return {
+    const dados: WorkspaceDTO = {
         // Dados básicos do Workspace.
         codigo: workspace.codigo,
         nome: workspace.nome,
         professor: workspace.professor,
-
-        // Dados opcionais do Workspace.
-        // O spread (...) inclui a propriedade somente se ela existir.
-        ...(workspace.salaOuLink !== undefined
-            ? { salaOuLink: workspace.salaOuLink }
-            : {}),
-
-        ...(workspace.horario !== undefined
-            ? { horario: workspace.horario }
-            : {}),
 
         // Obtém os itens acadêmicos do Workspace.
         // O map percorre cada item e transforma o objeto de domínio
@@ -34,6 +24,18 @@ function serializarWorkspace(
             (item) => item.converterParaSalvar()
         )
     };
+
+    // Dados opcionais do Workspace.
+    // Só são incluídos se existirem.
+    if (workspace.salaOuLink !== undefined) {
+        dados.salaOuLink = workspace.salaOuLink;
+    }
+
+    if (workspace.horario !== undefined) {
+        dados.horario = workspace.horario;
+    }
+
+    return dados;
 }
 
 

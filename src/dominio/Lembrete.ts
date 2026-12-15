@@ -1,5 +1,5 @@
 import { ItemAcademico } from "./ItemAcademico.js";
-import type { ItemAcademicoDTO } from "./dtos.js";
+import type { ItemAcademicoDTO, LembreteDTO } from "./dtos.js";
 
 export class Lembrete extends ItemAcademico {
     private _dataAviso: Date | undefined;
@@ -70,16 +70,25 @@ export class Lembrete extends ItemAcademico {
     }
 
     converterParaSalvar(): ItemAcademicoDTO {
-        return {
+        const basicos = this.obterDadosBasicos();
+
+        const dados: LembreteDTO = {
             tipo: "LEMBRETE",
-            ...this.obterDadosBasicos(),
+            id: basicos.id,
+            titulo: basicos.titulo,
+            descricao: basicos.descricao,
+            dataCriacao: basicos.dataCriacao,
+            workspaceId: basicos.workspaceId,
             fixado: this._fixado,
             etiqueta: this._etiqueta,
-            arquivado: this._arquivado,
-            ...(this._dataAviso !== undefined
-                ? { dataAviso: this.formatarData(this._dataAviso) }
-                : {})
+            arquivado: this._arquivado
         };
+
+        if (this._dataAviso !== undefined) {
+            dados.dataAviso = this.formatarData(this._dataAviso);
+        }
+
+        return dados;
     }
 
     obterCategoria(): string {
