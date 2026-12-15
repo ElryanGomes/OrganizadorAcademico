@@ -30,8 +30,17 @@ function criarSelecao(rotulo: string, nome: string, opcoes: [string, string][]):
 }
 
 function separarLinhas(texto: string): string[] {
-    const linhas = texto.split("\n").map(linha => linha.trim()).filter(linha => linha.length > 0);
-    return [...new Set(linhas)];
+    const linhas: string[] = [];
+
+    for (const parte of texto.split("\n")) {
+        const linha = parte.trim();
+
+        if (linha.length > 0 && !linhas.includes(linha)) {
+            linhas.push(linha);
+        }
+    }
+
+    return linhas;
 }
 
 function camposDoTipo(tipo: string): HTMLElement[] {
@@ -74,11 +83,22 @@ function adicionarItem(workspace: Workspace, dados: FormData): void {
     const dataLimite = converterData(ler("dataLimite"));
 
     if (tipo === "trabalho") {
-        const colegas = ler("colegas").split(",").map(nome => nome.trim()).filter(nome => nome.length > 0);
+        const colegas: string[] = [];
+
+        for (const parte of ler("colegas").split(",")) {
+            const nome = parte.trim();
+
+            if (nome.length > 0) {
+                colegas.push(nome);
+            }
+        }
+
         const trabalho = new TrabalhoEmGrupo(titulo, descricao, workspace.codigo, dataLimite, colegas, ler("papel"));
 
         for (const etapa of separarLinhas(ler("tarefas"))) {
-            const [nomeDaEtapa = "", responsavel = ""] = etapa.split(";").map(parte => parte.trim());
+            const partes = etapa.split(";");
+            const nomeDaEtapa = (partes[0] ?? "").trim();
+            const responsavel = (partes[1] ?? "").trim();
             trabalho.adicionarEtapa({ titulo: nomeDaEtapa, responsavel: responsavel || "Eu", entregue: false });
         }
 
@@ -109,7 +129,13 @@ export function abrirFormulario(
     mensagem.setAttribute("role", "alert");
     const especificos = criar("div", "campos");
 
-    const disciplina = criarSelecao("Disciplina", "disciplina", workspaces.map(w => [w.codigo, w.nome]));
+    const opcoes: [string, string][] = [];
+
+    for (const workspace of workspaces) {
+        opcoes.push([workspace.codigo, workspace.nome]);
+    }
+
+    const disciplina = criarSelecao("Disciplina", "disciplina", opcoes);
     const tipo = criarSelecao("Tipo", "tipo", [
         ["atividade", "Atividade prática"],
         ["trabalho", "Trabalho em grupo"],

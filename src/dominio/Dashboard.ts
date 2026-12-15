@@ -170,15 +170,39 @@ export class Dashboard {
     }
 
     listarAtividadesPendentes(): ItemAcademico[] {
-        return this._estudante.listarWorkspaces().flatMap(workspace => workspace.listarAtividadesPendentes());
+        const pendentes: ItemAcademico[] = [];
+
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            for (const item of workspace.listarAtividadesPendentes()) {
+                pendentes.push(item);
+            }
+        }
+
+        return pendentes;
     }
 
     listarConcluidos(): ItemAcademico[] {
-        return this._estudante.listarWorkspaces().flatMap(workspace => workspace.listarConcluidos());
+        const concluidos: ItemAcademico[] = [];
+
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            for (const item of workspace.listarConcluidos()) {
+                concluidos.push(item);
+            }
+        }
+
+        return concluidos;
     }
 
     buscarPorTexto(texto: string): ItemAcademico[] {
-        return this._estudante.listarWorkspaces().flatMap(workspace => workspace.buscarPorTexto(texto));
+        const encontrados: ItemAcademico[] = [];
+
+        for (const workspace of this._estudante.listarWorkspaces()) {
+            for (const item of workspace.buscarPorTexto(texto)) {
+                encontrados.push(item);
+            }
+        }
+
+        return encontrados;
     }
 
     ordenarPorPrazo(): ItemAcademico[] {

@@ -96,7 +96,13 @@ export class TrabalhoEmGrupo extends AtividadePratica {
     }
 
     obterTarefas(): Tarefa[] {
-        return this._etapas.map(etapa => ({ descricao: etapa.titulo, feita: etapa.entregue }));
+        const tarefas: Tarefa[] = [];
+
+        for (const etapa of this._etapas) {
+            tarefas.push({ descricao: etapa.titulo, feita: etapa.entregue });
+        }
+
+        return tarefas;
     }
 
     validarCadastro(): void {
