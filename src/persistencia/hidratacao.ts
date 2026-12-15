@@ -87,14 +87,15 @@ export function hidratarLembrete(dto: LembreteDTO): Lembrete {
 }
 
 export function hidratarItem(dto: ItemAcademicoDTO): ItemAcademico {
-    switch (dto.tipo) {
-        case "ATIVIDADE_PRATICA":
-            return hidratarAtividade(dto);
-        case "TRABALHO_EM_GRUPO":
-            return hidratarTrabalho(dto);
-        case "LEMBRETE":
-            return hidratarLembrete(dto);
+    if (dto.tipo === "ATIVIDADE_PRATICA") {
+        return hidratarAtividade(dto);
     }
+
+    if (dto.tipo === "TRABALHO_EM_GRUPO") {
+        return hidratarTrabalho(dto);
+    }
+
+    return hidratarLembrete(dto);
 }
 
 export function hidratarWorkspace(dto: WorkspaceDTO): Workspace {
