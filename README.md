@@ -5,8 +5,8 @@ Prof. Iallen Gábio.
 
 **Integrantes:**
 - José Elryan Costa Gomes
-- Francisco Jonathan
-- Luis Neto
+- Francisco Jhonatan
+- Luiz Neto
 - Arthur Vinicius
 
 ## Como executar
