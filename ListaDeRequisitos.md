@@ -146,7 +146,7 @@
 - [x] DD-07 Recriar instâncias reais das classes a partir do JSON (campo `tipo` + fábrica), fora de `dominio/` [Grupo].
 - [x] DD-08 Converter datas texto ↔ `Date` [Grupo].
 - [x] DD-09 Tratar JSON corrompido sem quebrar a tela [Grupo].
-- [ ] DD-10 Resolver o envelhecimento das datas (datas relativas ou ajuste perto da apresentação) [Grupo].
+- [x] DD-10 Resolver o envelhecimento das datas (datas relativas ou ajuste perto da apresentação) [Grupo].
 
 ## 12. Camada de Visão [PDF §3.4, §4, §6.1, §7.1.2]
 
