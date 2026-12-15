@@ -133,7 +133,7 @@
 - [x] PN-07 `Dashboard.contarAtividadesConcluidasNoMes()`.
 - [x] PN-08 `Dashboard.contarPendenciasPorDisciplina()`.
 - [x] PN-09 Definir "semana" e "mês" e documentar [Grupo].
-- [ ] PN-10 Saber responder: como a tela pede as tarefas em atraso sem violar o Domínio? [PDF §7.1.4]
+- [x] PN-10 Saber responder: como a tela pede as tarefas em atraso sem violar o Domínio? [PDF §7.1.4]
 
 ## 11. Dados iniciais e persistência [PDF §5]
 
@@ -161,7 +161,7 @@
 - [x] VI-09 Alerta visual de atraso e etiquetas coloridas.
 - [x] VI-10 Exibir erros de validação do Domínio (`try/catch` na Visão).
 - [x] VI-11 A tela não calcula atraso, progresso, taxa nem ordenação.
-- [ ] VI-12 Todos sabem explicar como a tela chama o Domínio e onde está o `localStorage`.
+- [x] VI-12 Todos sabem explicar como a tela chama o Domínio e onde está o `localStorage`.
 
 ## 13. Qualidade e arquitetura [PDF §7.1.3]
 
@@ -170,7 +170,7 @@
 - [x] QC-03 Zero `any` no projeto.
 - [x] QC-04 Zero `instanceof` e `switch` por tipo no Domínio.
 - [x] QC-05 Encapsulamento: atributos `private`/`protected`, coleções nunca expostas.
-- [ ] QC-06 Invariantes validadas no construtor e nos métodos que mudam estado.
+- [x] QC-06 Invariantes validadas no construtor e nos métodos que mudam estado.
 - [x] QC-07 Composição e agregação como no UML.
 - [x] QC-08 Compila sem erros com `strict` ligado.
 - [x] QC-09 Sem código de teste provisório nem `console.log` esquecido.
