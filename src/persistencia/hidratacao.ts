@@ -4,7 +4,7 @@ import { Lembrete } from "../dominio/Lembrete.js";
 import { ItemAcademico } from "../dominio/ItemAcademico.js";
 import { Workspace } from "../dominio/Workspace.js";
 import { Estudante } from "../dominio/Estudante.js";
-import type { AtividadePraticaDTO, TrabalhoEmGrupoDTO, LembreteDTO, ItemAcademicoDTO, WorkspaceDTO, EstudanteDTO } from "./dtos.js";
+import type { AtividadePraticaDTO, TrabalhoEmGrupoDTO, LembreteDTO, ItemAcademicoDTO, WorkspaceDTO, EstudanteDTO } from "../dominio/dtos.js";
 import { validarDados } from "./validar-dados.js";
 
 export function converterData(data: string): Date {

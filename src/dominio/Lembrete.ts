@@ -1,5 +1,5 @@
 import { ItemAcademico } from "./ItemAcademico.js";
-import type { ItemAcademicoDTO } from "../persistencia/dtos.js";
+import type { ItemAcademicoDTO } from "./dtos.js";
 
 export class Lembrete extends ItemAcademico {
     private _dataAviso: Date | undefined;

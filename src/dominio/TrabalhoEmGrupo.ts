@@ -1,5 +1,5 @@
 import { AtividadePratica } from "./AtividadePratica.js";
-import type { ItemAcademicoDTO } from "../persistencia/dtos.js";
+import type { ItemAcademicoDTO } from "./dtos.js";
 import type { Tarefa } from "./ItemAcademico.js";
 
 export interface EtapaTrabalho {

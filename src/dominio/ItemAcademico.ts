@@ -1,4 +1,4 @@
-import type { ItemAcademicoBaseDTO, ItemAcademicoDTO } from "../persistencia/dtos.js";
+import type { ItemAcademicoBaseDTO, ItemAcademicoDTO } from "./dtos.js";
 
 export interface Tarefa {
     descricao: string;

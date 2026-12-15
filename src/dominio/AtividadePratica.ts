@@ -1,5 +1,5 @@
 import { ItemAcademico } from "./ItemAcademico.js";
-import type { ItemAcademicoDTO } from "../persistencia/dtos.js";
+import type { ItemAcademicoDTO } from "./dtos.js";
 import type { Tarefa } from "./ItemAcademico.js";
 export interface ItemChecklist {
     descricao: string;

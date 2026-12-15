@@ -5,7 +5,7 @@ import { Workspace } from "../dominio/Workspace.js";
 import type {
     EstudanteDTO,
     WorkspaceDTO
-} from "./dtos.js";
+} from "../dominio/dtos.js";
 
 function serializarWorkspace(
     workspace: Workspace
