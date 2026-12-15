@@ -5,7 +5,7 @@ Prof. Iallen Gábio.
 
 **Integrantes:**
 - José Elryan Costa Gomes
-- Francisco Jonathan
+- Francisco Jhonatan
 - Luiz Neto
 - Arthur Vinicius
 
