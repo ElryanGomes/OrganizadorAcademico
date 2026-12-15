@@ -24,21 +24,21 @@
 - [x] CFG-01 Pastas `src/dominio`, `src/persistencia`, `src/visao`, `docs`.
 - [x] CFG-02 `tsconfig.json` com `"strict": true`.
 - [x] CFG-03 `.gitignore` com `node_modules` e a pasta de build.
-- [ ] CFG-04 `npm start` compila e abre a aplicação no navegador [Grupo].
-- [ ] CFG-05 `npm run demo` exercita só o Domínio no console [Grupo] (o PDF diz que o Domínio deve ser "testável via código ou console").
+- [x] CFG-04 `npm start` compila e abre a aplicação no navegador [Grupo].
+- [x] CFG-05 `npm run demo` exercita só o Domínio no console [Grupo] (o PDF diz que o Domínio deve ser "testável via código ou console").
 
 ## 3. Diagrama de classes UML [PDF §7.2, §7.1.3]
 
-- [ ] UML-01 Documenta as classes do Domínio: `ItemAcademico` (abstrata), `AtividadePratica`, `TrabalhoEmGrupo`, `Lembrete`, `Workspace`, `Estudante`, `Dashboard`.
+- [x] UML-01 Documenta as classes do Domínio: `ItemAcademico` (abstrata), `AtividadePratica`, `TrabalhoEmGrupo`, `Lembrete`, `Workspace`, `Estudante`, `Dashboard`.
 - [ ] UML-02 Atributos com visibilidade e tipo, métodos com visibilidade, parâmetros e retorno; abstratos marcados.
-- [ ] UML-03 Relacionamentos: herança, composição `Workspace` 1 → 0..* `ItemAcademico`, agregação `Estudante` 1 → 0..* `Workspace`, composição dos tipos auxiliares (`ItemChecklist`, `EtapaTrabalho`).
-- [ ] UML-04 Tipos do diagrama em TypeScript (`string`, `number`, `Array<>`, `Map<string, number>`).
+- [x] UML-03 Relacionamentos: herança, composição `Workspace` 1 → 0..* `ItemAcademico`, agregação `Estudante` 1 → 0..* `Workspace`, composição dos tipos auxiliares (`ItemChecklist`, `EtapaTrabalho`).
+- [x] UML-04 Tipos do diagrama em TypeScript (`string`, `number`, `Array<>`, `Map<string, number>`).
 - [ ] UML-05 Código e diagrama iguais ("fidelidade ao diagrama" é critério de avaliação). Atualizar o `.puml` a cada mudança de assinatura.
 - [ ] UML-06 Todos conseguem explicar cada seta e decisão.
 
-**Divergências do UML atual que precisam ser resolvidas (ver seção 15):**
+**Diferenças entre o diagrama e o código que ainda precisam ser resolvidas (issue #52):**
 - [ ] UML-07 Datas injetáveis (`hoje?: Date`) nos métodos que dependem da data atual.
-- [ ] UML-08 `TrabalhoEmGrupo` sem duplicar `dataLimite`, `concluida`, `dataConclusao`, `verificarSeAtrasada` e `calcularDiasRestantes`.
+- [x] UML-08 `TrabalhoEmGrupo` sem duplicar `dataLimite`, `concluida`, `dataConclusao`, `verificarSeAtrasada` e `calcularDiasRestantes`.
 - [ ] UML-09 `ItemAcademico` do diagrama igual ao código (atributos, getters, `validarTitulo(titulo): void`).
 - [ ] UML-10 Progresso do checklist em `AtividadePratica`.
 
@@ -64,12 +64,12 @@
 - [x] AT-03 `dataConclusao?: Date`, preenchida só ao concluir.
 - [x] AT-04 `origem: "PROFESSOR" | "AUTOESTUDO"`.
 - [x] AT-05 `checklist: Array<{ descricao: string, feita: boolean }>`, opcional, começa vazio.
-- [ ] AT-06 `linkEntrega?: string`.
+- [x] AT-06 `linkEntrega?: string`.
 - [x] AT-07 `estaPendente()` retorna `true` enquanto `concluida === false`.
 - [x] AT-08 `marcarComoConcluida()`: `concluida = true` e `dataConclusao` com a data atual.
 - [x] AT-09 `verificarSeAtrasada(hoje?)`: pendente e prazo vencido.
 - [x] AT-10 `calcularDiasRestantes(hoje?)`: dias até o prazo.
-- [ ] AT-11 Checklist: adicionar item, marcar como feito, calcular progresso, sem expor o array.
+- [x] AT-11 Checklist: adicionar item, marcar como feito, calcular progresso, sem expor o array.
 - [x] AT-12 `obterCategoria()` ("Atividade Prática") e `obterExibicaoFormatada()`.
 - [x] AT-13 Sobrescreve `estaConcluido`, `estaAtrasado`, `obterDataLimite` e `obterOrigem`.
 
@@ -100,80 +100,80 @@
 
 ## 8. Domínio: `Workspace` [PDF §3.1, UML]
 
-- [ ] WS-01 Atributos: `codigo`, `nome`, `professor`, `salaOuLink?`, `horario?`.
-- [ ] WS-02 `codigo` e `nome` obrigatórios (sem vazio nem só espaços).
-- [ ] WS-03 Coleção de `ItemAcademico` privada, nunca exposta.
-- [ ] WS-04 `adicionarItem`, `buscarItemPorId`, `removerItem`, `listarItens` (devolve cópia).
-- [ ] WS-05 Impedir itens com `id` duplicado e `workspaceId` incoerente ("integridade das coleções", PDF §7.1).
-- [ ] WS-06 `listarPendentes()`, `listarConcluidos()` e `listarAtrasados(hoje?)`.
-- [ ] WS-07 `calcularTotalAtividades()`.
-- [ ] WS-08 `calcularTaxaConclusao()`, tratando workspace sem atividades.
-- [ ] WS-09 Tudo resolvido por métodos polimórficos, sem `instanceof`.
+- [x] WS-01 Atributos: `codigo`, `nome`, `professor`, `salaOuLink?`, `horario?`.
+- [x] WS-02 `codigo` e `nome` obrigatórios (sem vazio nem só espaços).
+- [x] WS-03 Coleção de `ItemAcademico` privada, nunca exposta.
+- [x] WS-04 `adicionarItem`, `buscarItemPorId`, `removerItem`, `listarItens` (devolve cópia).
+- [x] WS-05 Impedir itens com `id` duplicado e `workspaceId` incoerente ("integridade das coleções", PDF §7.1).
+- [x] WS-06 `listarPendentes()`, `listarConcluidos()` e `listarAtrasados(hoje?)`.
+- [x] WS-07 `calcularTotalAtividades()`.
+- [x] WS-08 `calcularTaxaConclusao()`, tratando workspace sem atividades.
+- [x] WS-09 Tudo resolvido por métodos polimórficos, sem `instanceof`.
 
 ## 9. Busca, filtros e ordenação [PDF §3.3, UML]
 
-- [ ] BF-01 Filtrar atividades pendentes (`listarPendentes`).
-- [ ] BF-02 Filtrar atividades concluídas (`listarConcluidos`).
-- [ ] BF-03 Filtrar lembretes fixados (`filtrarLembretesFixados`).
-- [ ] BF-04 Ordenar por prazo mais próximo (`ordenarPorPrazo`); itens sem prazo vão para o fim.
-- [ ] BF-05 Ordenar por data de cadastro (`ordenarPorDataCriacao`).
-- [ ] BF-06 Ordenar por origem (`ordenarPorOrigem`): professor × autoestudo.
-- [ ] BF-07 Busca textual por título ou descrição (`buscarPorTexto`).
-- [ ] BF-08 Toda consulta devolve uma lista nova, sem alterar a original.
-- [ ] BF-09 Nenhuma consulta usa `instanceof` ou `switch` por tipo.
+- [x] BF-01 Filtrar atividades pendentes (`listarPendentes`).
+- [x] BF-02 Filtrar atividades concluídas (`listarConcluidos`).
+- [x] BF-03 Filtrar lembretes fixados (`filtrarLembretesFixados`).
+- [x] BF-04 Ordenar por prazo mais próximo (`ordenarPorPrazo`); itens sem prazo vão para o fim.
+- [x] BF-05 Ordenar por data de cadastro (`ordenarPorDataCriacao`).
+- [x] BF-06 Ordenar por origem (`ordenarPorOrigem`): professor × autoestudo.
+- [x] BF-07 Busca textual por título ou descrição (`buscarPorTexto`).
+- [x] BF-08 Toda consulta devolve uma lista nova, sem alterar a original.
+- [x] BF-09 Nenhuma consulta usa `instanceof` ou `switch` por tipo.
 
 ## 10. Painel do estudante: `Estudante` e `Dashboard` [PDF §3.4, UML]
 
-- [ ] PN-01 `Estudante`: adicionar, remover, buscar por código e listar workspaces.
-- [ ] PN-02 Código de workspace único [Grupo].
-- [ ] PN-03 `Dashboard.obterProximosPrazos(hoje?)`: pendentes de todos os workspaces, vencendo em 7 dias, ordenados.
-- [ ] PN-04 `Dashboard.obterAtividadesAtrasadas(hoje?)`: atrasadas de todas as disciplinas.
-- [ ] PN-05 `Dashboard.obterLembretesFixados()`: mural de todos os workspaces.
-- [ ] PN-06 `Dashboard.contarAtividadesConcluidasNaSemana(hoje?)`.
-- [ ] PN-07 `Dashboard.contarAtividadesConcluidasNoMes(hoje?)`.
-- [ ] PN-08 `Dashboard.contarPendenciasPorDisciplina()`.
-- [ ] PN-09 Definir "semana" e "mês" e documentar [Grupo].
+- [x] PN-01 `Estudante`: adicionar, remover, buscar por código e listar workspaces.
+- [x] PN-02 Código de workspace único [Grupo].
+- [x] PN-03 `Dashboard.obterProximosPrazos()`: pendentes de todos os workspaces, vencendo em 7 dias, ordenados.
+- [x] PN-04 `Dashboard.obterAtividadesAtrasadas()`: atrasadas de todas as disciplinas.
+- [x] PN-05 `Dashboard.obterLembretesFixados()`: mural de todos os workspaces.
+- [x] PN-06 `Dashboard.contarAtividadesConcluidasNaSemana()`.
+- [x] PN-07 `Dashboard.contarAtividadesConcluidasNoMes()`.
+- [x] PN-08 `Dashboard.contarPendenciasPorDisciplina()`.
+- [x] PN-09 Definir "semana" e "mês" e documentar [Grupo].
 - [ ] PN-10 Saber responder: como a tela pede as tarefas em atraso sem violar o Domínio? [PDF §7.1.4]
 
 ## 11. Dados iniciais e persistência [PDF §5]
 
-- [ ] DD-01 `dados-iniciais.json` com no mínimo 4 disciplinas reais de ADS.
-- [ ] DD-02 De 3 a 4 itens por disciplina, misturando atividades, trabalhos em grupo e lembretes com etiqueta.
-- [ ] DD-03 Situações variadas: pendentes nos próximos dias, concluídas e pelo menos uma em atraso.
-- [ ] DD-04 Alterações da tela (novas atividades, conclusões, lembretes) salvas no `localStorage`, na camada de Visão.
-- [ ] DD-05 A informação não se perde ao recarregar a página.
-- [ ] DD-06 Storage vazio carrega o `dados-iniciais.json` [Grupo].
-- [ ] DD-07 Recriar instâncias reais das classes a partir do JSON (campo `tipo` + fábrica), fora de `dominio/` [Grupo].
-- [ ] DD-08 Converter datas texto ↔ `Date` [Grupo].
-- [ ] DD-09 Tratar JSON corrompido sem quebrar a tela [Grupo].
+- [x] DD-01 `dados-iniciais.json` com no mínimo 4 disciplinas reais de ADS.
+- [x] DD-02 De 3 a 4 itens por disciplina, misturando atividades, trabalhos em grupo e lembretes com etiqueta.
+- [x] DD-03 Situações variadas: pendentes nos próximos dias, concluídas e pelo menos uma em atraso.
+- [x] DD-04 Alterações da tela (novas atividades, conclusões, lembretes) salvas no `localStorage`, na camada de Visão.
+- [x] DD-05 A informação não se perde ao recarregar a página.
+- [x] DD-06 Storage vazio carrega o `dados-iniciais.json` [Grupo].
+- [x] DD-07 Recriar instâncias reais das classes a partir do JSON (campo `tipo` + fábrica), fora de `dominio/` [Grupo].
+- [x] DD-08 Converter datas texto ↔ `Date` [Grupo].
+- [x] DD-09 Tratar JSON corrompido sem quebrar a tela [Grupo].
 - [ ] DD-10 Resolver o envelhecimento das datas (datas relativas ou ajuste perto da apresentação) [Grupo].
 
 ## 12. Camada de Visão [PDF §3.4, §4, §6.1, §7.1.2]
 
-- [ ] VI-01 HTML, CSS e script de renderização em `src/visao/`.
-- [ ] VI-02 Dashboard como tela principal.
-- [ ] VI-03 Navegação entre workspaces.
-- [ ] VI-04 Cadastro de atividade, com origem professor ou autoestudo.
-- [ ] VI-05 Cadastro de lembrete.
-- [ ] VI-06 Cadastro de trabalho em grupo [Grupo] (o domínio e os dados iniciais o exigem).
-- [ ] VI-07 Marcar conclusão, checklist e etapas, e fixar/desafixar lembrete.
-- [ ] VI-08 Filtros, ordenação e busca chamando o Domínio.
-- [ ] VI-09 Alerta visual de atraso e etiquetas coloridas.
-- [ ] VI-10 Exibir erros de validação do Domínio (`try/catch` na Visão).
-- [ ] VI-11 A tela não calcula atraso, progresso, taxa nem ordenação.
+- [x] VI-01 HTML, CSS e script de renderização em `src/visao/`.
+- [x] VI-02 Dashboard como tela principal.
+- [x] VI-03 Navegação entre workspaces.
+- [x] VI-04 Cadastro de atividade, com origem professor ou autoestudo.
+- [x] VI-05 Cadastro de lembrete.
+- [x] VI-06 Cadastro de trabalho em grupo [Grupo] (o domínio e os dados iniciais o exigem).
+- [x] VI-07 Marcar conclusão, checklist e etapas, e fixar/desafixar lembrete.
+- [x] VI-08 Filtros, ordenação e busca chamando o Domínio.
+- [x] VI-09 Alerta visual de atraso e etiquetas coloridas.
+- [x] VI-10 Exibir erros de validação do Domínio (`try/catch` na Visão).
+- [x] VI-11 A tela não calcula atraso, progresso, taxa nem ordenação.
 - [ ] VI-12 Todos sabem explicar como a tela chama o Domínio e onde está o `localStorage`.
 
 ## 13. Qualidade e arquitetura [PDF §7.1.3]
 
-- [ ] QC-01 `src/dominio/` não importa de `visao/` nem de `persistencia/`.
-- [ ] QC-02 Zero `document`, `window`, `alert`, `localStorage` em `src/dominio/`.
-- [ ] QC-03 Zero `any` no projeto.
-- [ ] QC-04 Zero `instanceof` e `switch` por tipo no Domínio.
-- [ ] QC-05 Encapsulamento: atributos `private`/`protected`, coleções nunca expostas.
+- [x] QC-01 `src/dominio/` não importa de `visao/` nem de `persistencia/`.
+- [x] QC-02 Zero `document`, `window`, `alert`, `localStorage` em `src/dominio/`.
+- [x] QC-03 Zero `any` no projeto.
+- [x] QC-04 Zero `instanceof` e `switch` por tipo no Domínio.
+- [x] QC-05 Encapsulamento: atributos `private`/`protected`, coleções nunca expostas.
 - [ ] QC-06 Invariantes validadas no construtor e nos métodos que mudam estado.
-- [ ] QC-07 Composição e agregação como no UML.
-- [ ] QC-08 Compila sem erros com `strict` ligado.
-- [ ] QC-09 Sem código de teste provisório nem `console.log` esquecido.
+- [x] QC-07 Composição e agregação como no UML.
+- [x] QC-08 Compila sem erros com `strict` ligado.
+- [x] QC-09 Sem código de teste provisório nem `console.log` esquecido.
 
 ## 14. Avaliação [PDF §7.1]
 
@@ -187,20 +187,20 @@
 
 ---
 
-## 15. Decisões do grupo (preencher)
+## 15. Decisões do grupo
 
-| # | Decisão | Situação no UML atual | Sugestão |
-| --- | --- | --- | --- |
-| 1 | Herança de `TrabalhoEmGrupo` | Herda de `ItemAcademico` e duplica atributos e métodos | Herdar de `AtividadePratica` (TG-01 pede "sem duplicar código") |
-| 2 | Quem conta como "atividade" em `calcularTotalAtividades` e `calcularTaxaConclusao` | Não resolvido (lembrete não é atividade) | Método polimórfico na base com resposta padrão `false` |
-| 3 | Concluir uma atividade já concluída | O PDF não diz | Lançar erro claro |
-| 4 | `TrabalhoEmGrupo` conclui sozinho ao entregar todas as etapas? | O PDF diz "pendente até 100% finalizado" | Concluir automaticamente |
-| 5 | "Semana" e "mês" | Não definido | Últimos 7 e 30 dias |
-| 6 | `contemTexto` em `ItemAcademico` | Existe no UML | Remover: o `Workspace` busca direto em `titulo` e `descricao` |
-| 7 | `null` ou `undefined` nos retornos opcionais | `Date \| null`, `string \| null` | `undefined`, como o resto do projeto |
-| 8 | `Estudante` + `Dashboard` ou uma classe só | Duas classes | Manter, se o grupo souber explicar a divisão |
-| 9 | Prazo no passado ao cadastrar | Não definido | Rejeitar na tela, permitir ao carregar dados |
-| 10 | Busca ignora maiúsculas e acentos? Busca vazia? | Não definido | Ignorar maiúsculas; busca vazia devolve tudo |
+| # | Assunto | Como ficou no código |
+| --- | --- | --- |
+| 1 | Herança de `TrabalhoEmGrupo` | Herda de `AtividadePratica`, sem duplicar código |
+| 2 | Quem conta como "atividade" no total e na taxa de conclusão | Método `contaComoAtividade()`: `false` na base, `true` nas atividades |
+| 3 | Concluir uma atividade já concluída | Nada muda, a data de conclusão original é mantida |
+| 4 | Trabalho em grupo com todas as etapas entregues | É concluído automaticamente |
+| 5 | "Semana" e "mês" | Semana de segunda a domingo; mês do calendário |
+| 6 | `contemTexto` em `ItemAcademico` | Não existe: a busca é feita por `buscarPorTexto` no `Workspace` |
+| 7 | `null` ou `undefined` nos retornos opcionais | `undefined` |
+| 8 | `Estudante` + `Dashboard` ou uma classe só | Duas classes |
+| 9 | Prazo no passado ao cadastrar | É aceito |
+| 10 | Busca | Ignora maiúsculas (não ignora acentos); busca vazia devolve tudo |
 
 ## 16. Ordem do trabalho
 
