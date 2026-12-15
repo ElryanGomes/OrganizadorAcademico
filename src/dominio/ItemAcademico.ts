@@ -53,7 +53,7 @@ export abstract class ItemAcademico {
     abstract obterCategoria(): string;
     abstract estaPendente(): boolean;
     abstract obterExibicaoFormatada(): string;
-    abstract paraDados(): ItemAcademicoDTO;
+    abstract converterParaSalvar(): ItemAcademicoDTO;
 
     protected obterDadosBasicos(): ItemAcademicoBaseDTO {
         return {

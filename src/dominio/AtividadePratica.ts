@@ -64,7 +64,7 @@ export class AtividadePratica extends ItemAcademico {
         return copiaChecklist;
     }
 
-    paraDados(): ItemAcademicoDTO {
+    converterParaSalvar(): ItemAcademicoDTO {
         return {
             tipo: "ATIVIDADE_PRATICA",
             ...this.obterDadosBasicos(),

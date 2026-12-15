@@ -29,9 +29,9 @@ function serializarWorkspace(
 
         // Obtém os itens acadêmicos do Workspace.
         // O map percorre cada item e transforma o objeto de domínio
-        // no DTO correspondente, chamando paraDados() no próprio item.
+        // no DTO correspondente, chamando converterParaSalvar() no próprio item.
         itens: workspace.listarItens().map(
-            (item) => item.paraDados()
+            (item) => item.converterParaSalvar()
         )
     };
 }

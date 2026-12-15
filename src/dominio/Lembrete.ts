@@ -69,7 +69,7 @@ export class Lembrete extends ItemAcademico {
         this._arquivado = false;
     }
 
-    paraDados(): ItemAcademicoDTO {
+    converterParaSalvar(): ItemAcademicoDTO {
         return {
             tipo: "LEMBRETE",
             ...this.obterDadosBasicos(),

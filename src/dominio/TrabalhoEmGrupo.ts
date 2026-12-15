@@ -61,7 +61,7 @@ export class TrabalhoEmGrupo extends AtividadePratica {
 
         super.marcarComoConcluida();
     }
-    paraDados(): ItemAcademicoDTO {
+    converterParaSalvar(): ItemAcademicoDTO {
         const dataConclusao = this.dataConclusao;
 
         return {
