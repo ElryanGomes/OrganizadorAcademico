@@ -30,17 +30,17 @@
 ## 3. Diagrama de classes UML [PDF §7.2, §7.1.3]
 
 - [x] UML-01 Documenta as classes do Domínio: `ItemAcademico` (abstrata), `AtividadePratica`, `TrabalhoEmGrupo`, `Lembrete`, `Workspace`, `Estudante`, `Dashboard`.
-- [ ] UML-02 Atributos com visibilidade e tipo, métodos com visibilidade, parâmetros e retorno; abstratos marcados.
+- [x] UML-02 Atributos com visibilidade e tipo, métodos com visibilidade, parâmetros e retorno; abstratos marcados.
 - [x] UML-03 Relacionamentos: herança, composição `Workspace` 1 → 0..* `ItemAcademico`, agregação `Estudante` 1 → 0..* `Workspace`, composição dos tipos auxiliares (`ItemChecklist`, `EtapaTrabalho`).
 - [x] UML-04 Tipos do diagrama em TypeScript (`string`, `number`, `Array<>`, `Map<string, number>`).
-- [ ] UML-05 Código e diagrama iguais ("fidelidade ao diagrama" é critério de avaliação). Atualizar o `.puml` a cada mudança de assinatura.
+- [x] UML-05 Código e diagrama iguais ("fidelidade ao diagrama" é critério de avaliação). Atualizar o `.puml` a cada mudança de assinatura.
 - [ ] UML-06 Todos conseguem explicar cada seta e decisão.
 
 **Diferenças entre o diagrama e o código que ainda precisam ser resolvidas (issue #52):**
 - [ ] UML-07 Datas injetáveis (`hoje?: Date`) nos métodos que dependem da data atual.
 - [x] UML-08 `TrabalhoEmGrupo` sem duplicar `dataLimite`, `concluida`, `dataConclusao`, `verificarSeAtrasada` e `calcularDiasRestantes`.
-- [ ] UML-09 `ItemAcademico` do diagrama igual ao código (atributos, getters, `validarTitulo(titulo): void`).
-- [ ] UML-10 Progresso do checklist em `AtividadePratica`.
+- [x] UML-09 `ItemAcademico` do diagrama igual ao código (atributos, getters, `validarTitulo(titulo): void`).
+- [x] UML-10 Progresso do checklist em `AtividadePratica`.
 
 ## 4. Domínio: `ItemAcademico` [PDF §3.2.1, UML]
 
@@ -146,7 +146,7 @@
 - [x] DD-07 Recriar instâncias reais das classes a partir do JSON (campo `tipo` + fábrica), fora de `dominio/` [Grupo].
 - [x] DD-08 Converter datas texto ↔ `Date` [Grupo].
 - [x] DD-09 Tratar JSON corrompido sem quebrar a tela [Grupo].
-- [ ] DD-10 Resolver o envelhecimento das datas (datas relativas ou ajuste perto da apresentação) [Grupo].
+- [x] DD-10 Resolver o envelhecimento das datas (datas relativas ou ajuste perto da apresentação) [Grupo].
 
 ## 12. Camada de Visão [PDF §3.4, §4, §6.1, §7.1.2]
 
