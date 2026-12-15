@@ -1,5 +1,5 @@
 @startuml
-title AcademiaFlow - Diagrama de Classes do Domínio
+title OrganizadorAcademico - Diagrama de Classes do Domínio
 
 skinparam classAttributeIconSize 0
 skinparam shadowing false
@@ -12,30 +12,40 @@ skinparam class {
 hide empty members
 
 class Estudante {
-  - nome: string
-  - workspaces: Workspace[]
+  - _nome: string
+  - _workspaces: Workspace[]
   --
-  + adicionarWorkspace(ws: Workspace): void
+  + get nome(): string
+  --
+  + adicionarWorkspace(workspace: Workspace): void
   + removerWorkspace(codigo: string): void
   + buscarWorkspacePorCodigo(codigo: string): Workspace | undefined
   + listarWorkspaces(): Workspace[]
 }
 
 class Workspace {
-  - codigo: string
-  - nome: string
-  - professor: string
-  - salaOuLink?: string
-  - horario?: string
-  - itens: ItemAcademico[]
+  - _codigo: string
+  - _nome: string
+  - _professor: string
+  - _salaOuLink: string | undefined
+  - _horario: string | undefined
+  - _itens: ItemAcademico[]
   --
+  + get codigo(): string
+  + get nome(): string
+  + get professor(): string
+  + get salaOuLink(): string | undefined
+  + get horario(): string | undefined
+  --
+  - validarTextoObrigatorio(valor: string, campo: string): void
   + adicionarItem(item: ItemAcademico): void
   + buscarItemPorId(id: string): ItemAcademico | undefined
   + removerItem(id: string): void
   + listarItens(): ItemAcademico[]
   + listarPendentes(): ItemAcademico[]
+  + listarAtividadesPendentes(): ItemAcademico[]
   + listarConcluidos(): ItemAcademico[]
-  + listarAtrasados(): ItemAcademico[]
+  + listarAtrasados(hoje: Date = new Date()): ItemAcademico[]
   + calcularTotalAtividades(): number
   + calcularTaxaConclusao(): number
   + buscarPorTexto(texto: string): ItemAcademico[]
@@ -60,52 +70,90 @@ abstract class ItemAcademico {
   --
   # validarTitulo(titulo: string): void
   # validarDescricao(descricao: string): void
+  # obterDadosBasicos(): ItemAcademicoBaseDTO
+  # formatarData(data: Date): string
   + obterResumo(): string
   + estaConcluido(): boolean
-  + estaAtrasado(hoje: Date = new Date()): boolean
+  + estaAtrasado(_hoje: Date = new Date()): boolean
   + estaFixado(): boolean
   + obterDataLimite(): Date | undefined
+  + obterDataConclusao(): Date | undefined
   + obterOrigem(): "PROFESSOR" | "AUTOESTUDO" | undefined
+  + obterDetalhes(): string
+  + obterEtiqueta(): string | undefined
+  + obterDataAviso(): Date | undefined
+  + obterLinkEntrega(): string | undefined
+  + obterTarefas(): Tarefa[]
+  + obterProgresso(): number
+  + podeSerConcluido(): boolean
+  + contaComoAtividade(): boolean
+  + podeSerFixado(): boolean
+  + validarCadastro(): void
+  + marcarTarefa(_descricao: string): void
+  + concluir(): void
+  + alternarFixacao(): void
   --
   + {abstract} obterCategoria(): string
   + {abstract} estaPendente(): boolean
   + {abstract} obterExibicaoFormatada(): string
+  + {abstract} converterParaSalvar(): ItemAcademicoDTO
 }
 
 class AtividadePratica {
-  - dataLimite: Date
-  - concluida: boolean
-  - dataConclusao?: Date
-  - origem: "PROFESSOR" | "AUTOESTUDO"
-  - checklist: ItemChecklist[]
-  - linkEntrega?: string | undefined
+  - _dataLimite: Date
+  - _concluida: boolean
+  - _dataConclusao?: Date
+  - _origem: "PROFESSOR" | "AUTOESTUDO"
+  - _checklist: ItemChecklist[]
+  - _linkEntrega?: string | undefined
   --
+  + get linkEntrega(): string | undefined
+  + get dataConclusao(): Date | undefined
+  + get checklist(): ItemChecklist[]
+  --
+  + converterParaSalvar(): ItemAcademicoDTO
   + obterCategoria(): string
   + estaPendente(): boolean
   + obterExibicaoFormatada(): string
   + estaConcluido(): boolean
   + estaAtrasado(hoje: Date = new Date()): boolean
   + obterDataLimite(): Date
+  + obterLinkEntrega(): string | undefined
+  + obterTarefas(): Tarefa[]
+  + obterProgresso(): number
+  + marcarTarefa(descricao: string): void
+  + contaComoAtividade(): boolean
+  + podeSerConcluido(): boolean
+  + concluir(): void
+  + obterDataConclusao(): Date | undefined
   + obterOrigem(): "PROFESSOR" | "AUTOESTUDO"
   + marcarComoConcluida(): void
-  + verificarSeAtrasada(): boolean
-  + calcularDiasRestantes(): number
+  + verificarSeAtrasada(hoje: Date = new Date()): boolean
+  + calcularDiasRestantes(hoje: Date = new Date()): number
   + adicionarItemChecklist(item: ItemChecklist): void
   + marcarItemChecklist(item: ItemChecklist): void
+  + calcularProgressoChecklist(): number
 }
 
 class TrabalhoEmGrupo {
-  - colegasDeEquipe: string[]
-  - papelDoAluno: string
-  - etapas: EtapaTrabalho[]
+  - _colegasDeEquipe: string[]
+  - _papelDoAluno: string
+  - _etapas: EtapaTrabalho[]
   --
   + get colegasDeEquipe(): string[]
   + get papelDoAluno(): string
   + get etapas(): EtapaTrabalho[]
   --
-  + obterCategoria(): string
-  + obterExibicaoFormatada(): string
   + marcarComoConcluida(): void
+  + converterParaSalvar(): ItemAcademicoDTO
+  + obterCategoria(): string
+  + obterDetalhes(): string
+  + obterTarefas(): Tarefa[]
+  + validarCadastro(): void
+  + podeSerConcluido(): boolean
+  + obterProgresso(): number
+  + marcarTarefa(descricao: string): void
+  + obterExibicaoFormatada(): string
   + adicionarEtapa(etapa: EtapaTrabalho): void
   + marcarEtapaComoEntregue(tituloEtapa: string): void
   + calcularProgresso(): number
@@ -113,22 +161,31 @@ class TrabalhoEmGrupo {
 }
 
 class Lembrete {
-  - dataAviso?: Date
-  - fixado: boolean
-  - etiqueta: string
-  - arquivado: boolean
+  - _dataAviso: Date | undefined
+  - _fixado: boolean
+  - _etiqueta: string
+  - _arquivado: boolean
   --
   + get etiqueta(): string
   + get dataAviso(): Date | undefined
   + get arquivado(): boolean
   --
-  + obterCategoria(): string
-  + estaPendente(): boolean
-  + estaFixado(): boolean
-  + obterExibicaoFormatada(): string
+  + obterEtiqueta(): string
+  + obterDataAviso(): Date | undefined
+  + podeSerFixado(): boolean
   + alternarFixacao(): void
   + arquivar(): void
   + desarquivar(): void
+  + converterParaSalvar(): ItemAcademicoDTO
+  + obterCategoria(): string
+  + estaPendente(hoje: Date = new Date()): boolean
+  + estaFixado(): boolean
+  + obterExibicaoFormatada(): string
+}
+
+interface Tarefa {
+  + descricao: string
+  + feita: boolean
 }
 
 interface ItemChecklist {
@@ -142,14 +199,24 @@ interface EtapaTrabalho {
   + entregue: boolean
 }
 
+interface ItemAcademicoBaseDTO
+interface ItemAcademicoDTO
+
 class Dashboard {
-  - estudante: Estudante
+  - _estudante: Estudante
   --
   + obterProximosPrazos(): ItemAcademico[]
   + obterAtividadesAtrasadas(): ItemAcademico[]
   + obterLembretesFixados(): ItemAcademico[]
   + contarAtividadesConcluidasNaSemana(): number
   + contarAtividadesConcluidasNoMes(): number
+  + listarTodosOsItens(): ItemAcademico[]
+  + listarAtividadesPendentes(): ItemAcademico[]
+  + listarConcluidos(): ItemAcademico[]
+  + buscarPorTexto(texto: string): ItemAcademico[]
+  + ordenarPorPrazo(): ItemAcademico[]
+  + ordenarPorDataCriacao(): ItemAcademico[]
+  + ordenarPorOrigem(): ItemAcademico[]
   + contarPendenciasPorDisciplina(): Map<string, number>
 }
 
@@ -164,10 +231,15 @@ ItemAcademico <|-- Lembrete
 AtividadePratica *-- "0..*" ItemChecklist
 TrabalhoEmGrupo *-- "0..*" EtapaTrabalho
 
+ItemAcademico ..> Tarefa : usa
+ItemAcademico ..> ItemAcademicoBaseDTO : usa
+ItemAcademico ..> ItemAcademicoDTO : converte para
+
 Dashboard --> "1" Estudante : consolida
 
 legend bottom left
-  <&diamond> vazio = Agregação | <&diamond> cheio = Composição
+  Losango vazio = Agregação | Losango cheio = Composição
   Seta com triângulo = Herança | Seta simples = Associação
+  Seta tracejada = Dependência
 endlegend
 @enduml
